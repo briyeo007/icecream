@@ -1,6 +1,7 @@
 // 서브페이지 생성 스크립트 (의존성 없음)
-//   node scripts/build.js            공개용. 사용 허가를 받은 상품 사진만 들어갑니다.
-//   node scripts/build.js --preview  로컬 확인용. 내려받은 사진을 모두 넣은 사본을 preview/ 에 만듭니다. (Git 제외)
+//   node scripts/build.js            공개용. images/flavours/ 의 상품 사진을 연결합니다.
+//   node scripts/build.js --preview  로컬 확인용. images/flavours/_local/ 의 사진까지 넣은 사본을 preview/ 에 만듭니다. (Git 제외)
+//   node scripts/build.js --dist     Vercel 배포용. 공개할 파일만 dist/ 에 모읍니다. (Git 제외)
 // - 서브페이지 HTML, 404 그림, 파비콘, sitemap.xml 을 만들고
 // - index.html 은 공통 <header>/<footer> 만 교체합니다. 나머지 메인 마크업은 건드리지 않습니다.
 const fs = require("fs");
@@ -9,23 +10,29 @@ const art = require("./art.js");
 const pages = require("./pages.js");
 
 const ROOT = path.join(__dirname, "..");
-const PREVIEW = process.argv.includes("--preview");
-const OUT = PREVIEW ? path.join(ROOT, "preview") : ROOT;
-if (PREVIEW) {
+const MODE = process.argv.includes("--preview") ? "preview" : process.argv.includes("--dist") ? "dist" : "";
+const OUT = path.join(ROOT, MODE);
+if (MODE) {
+  const unlisted = path.join(ROOT, "images/flavours/_local");
   fs.rmSync(OUT, { recursive: true, force: true });
-  for (const dir of ["css", "js", "images"]) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
-  const data = path.join(OUT, "js/flavours.js");
-  fs.writeFileSync(data, fs.readFileSync(data, "utf8").replace("const PREVIEW = false;", "const PREVIEW = true;"));
+  for (const item of ["css", "js", "images", "robots.txt"])
+    fs.cpSync(path.join(ROOT, item), path.join(OUT, item), { recursive: true, filter: (src) => path.resolve(src) !== unlisted });
 }
-const earnest = require(path.join(OUT, "js/flavours.js"));
-const photos = earnest.FLAVOURS.filter((x) => x.photo);
-for (const x of photos) if (!fs.existsSync(path.join(OUT, x.photo))) throw new Error(`${x.photo} 파일이 없습니다. node scripts/fetch-photos.js 를 먼저 실행하세요.`);
 const SITE = "https://ungjunicecream.com";
 const write = (file, text) => {
   const p = path.join(OUT, file);
   fs.mkdirSync(path.dirname(p), { recursive: true });
   fs.writeFileSync(p, text);
 };
+// 상품 사진 연결: 상품 데이터보다 먼저 준비해야 카드와 상세페이지에 반영됩니다.
+const { FLAVOURS: products } = require("../js/flavours.js");
+const photos = require("./photos.js")(ROOT, products.map((x) => x.id), MODE === "preview");
+for (const x of products) x.photo = photos[x.id]?.src || "";
+for (const p of Object.values(photos).filter((p) => p.local)) fs.copyFileSync(path.join(ROOT, p.file), path.join(OUT, "images/flavours", path.basename(p.file)));
+write("js/photos.js", `// 자동 생성 파일 (node scripts/build.js). 직접 고치지 마세요.
+window.EarnestPhotos = ${JSON.stringify(Object.fromEntries(Object.entries(photos).map(([id, p]) => [id, p.src])), null, 2)};
+`);
+const earnest = require("../js/flavours.js");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 const MAIN_NAV = [["flavours.html", "Our Flavours"], ["community.html", "Community"], ["events.html", "Events"], ["about.html", "About"]];
@@ -108,6 +115,7 @@ ${noindex ? '  <meta name="robots" content="noindex">' : `  <link rel="canonical
   <link rel="stylesheet" href="${base}css/sub.css">
   <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
   <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+  <script defer src="${base}js/photos.js"></script>
   <script defer src="${base}js/flavours.js"></script>
   <script defer src="${base}js/main.js"></script>
   <script defer src="${base}js/app.js"></script>
@@ -133,7 +141,7 @@ write("images/favicon.svg", art.favicon());
 // 페이지 (삭제된 상품의 상세페이지가 남지 않도록 폴더를 비우고 다시 생성)
 fs.rmSync(path.join(OUT, "flavours"), { recursive: true, force: true });
 const { FLAVOURS } = earnest;
-const ctx = { ...earnest, esc };
+const ctx = { ...earnest, esc, isLocalPhoto: (x) => Boolean(photos[x.id]?.local) };
 const all = [...pages.main(ctx), ...FLAVOURS.map((x, i) => pages.detail(ctx, x, i))];
 for (const p of all) write(p.file, layout(p));
 
@@ -148,4 +156,4 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${["", ...all.filter((p) => !p.noindex).map((p) => p.file)].map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}
 </urlset>
 `);
-console.log(`${all.length} pages, ${FLAVOURS.length} products, ${photos.length} photos${PREVIEW ? " (preview/)" : ""}`);
+console.log(`${all.length} pages, ${FLAVOURS.length} products, ${Object.keys(photos).length} photos${MODE ? ` (${MODE}/)` : ""}`);

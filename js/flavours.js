@@ -126,29 +126,9 @@
       ["유제품", "달걀", "글루텐", "알코올(미량)", "옥수수"], SAMMIE),
   ];
 
-  // 공식 상세페이지의 상품 사진 (모두 740x740). 여기에 없는 상품은 공식 페이지에도 사진이 없습니다.
-  // node scripts/fetch-photos.js 로 images/flavours/<id>.jpg 에 저장합니다.
-  const UPLOADS = "https://earnesticecream.com/wp-content/uploads/";
-  const PHOTOS = {
-    "whiskey-hazelnut": "2015/02/EIC_whiskey_hazelnut_cream-740x740.jpg",
-    "salted-caramel": "2015/02/EIC_salted_caramel2-740x740.jpg",
-    "cookies-cream": "2015/04/EIC_cookies_and_cream-740x740.jpg",
-    "tahitian-vanilla": "2015/04/EIC_tahitian_vanilla-1-740x740.jpg",
-    "matcha-green-tea": "2015/04/EIC_matcha_green_tea-740x740.jpg",
-    "london-fog": "2015/04/EIC_london_fog-1-740x740.jpg",
-    "mint-chip": "2015/04/EIC_mint_chip-1-740x740.jpg",
-    "rum-egg-nog": "2015/02/EIC_rum_eggnog2-740x740.jpg",
-    "ferrero-rocher": "2023/11/20231128_EIC_NMouellic_50166-Edit-2-1-740x740.jpg",
-    "vegan-cookies-cream": "2015/09/EIC_vegan_cookie_cream-740x740.jpg",
-    "vegan-raspberry": "2015/07/20210604_EIC_NMouellic_5712-1-1-740x740.jpg",
-  };
-  // 사용 허가를 받은 상품 id만 적습니다. 나머지 사진은 로컬 미리보기(node scripts/build.js --preview)에만 들어갑니다.
-  const APPROVED_PHOTOS = [];
-  const PREVIEW = false; // 미리보기 사본에서만 빌드가 true 로 바꿉니다.
-  for (const x of FLAVOURS) {
-    x.photoUrl = PHOTOS[x.id] ? UPLOADS + PHOTOS[x.id] : "";
-    x.photo = x.photoUrl && (PREVIEW || APPROVED_PHOTOS.includes(x.id)) ? `images/flavours/${x.id}.jpg` : "";
-  }
+  // 상품 사진: images/flavours/<id>.jpg 를 넣고 빌드하면 js/photos.js 가 갱신되어 자동으로 연결됩니다. (README 참고)
+  const PHOTOS = root.EarnestPhotos || {};
+  for (const x of FLAVOURS) x.photo = PHOTOS[x.id] || "";
 
   const byId = (id) => FLAVOURS.find((x) => x.id === id);
   const inCategory = (x, cat) => !cat || (cat === "vegan" ? x.vegan : x.kind === cat);
