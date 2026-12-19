@@ -1,0 +1,3 @@
+# 사용 허가를 받지 않은 공식 상품 사진 (로컬 미리보기 전용)
+# 허가를 받은 사진은 아래에 !images/flavours/<id>.jpg 로 예외를 추가
+images/flavours/*.jpg

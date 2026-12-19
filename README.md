@@ -52,7 +52,8 @@ VS Code Live Server로 저장소 루트를 엽니다. (http://localhost:5501)
 [공식 Fraser St 메뉴](https://earnesticecream.com/locations/fraser-st/)(2026년 12월 17일 갱신)와 상품별 페이지를 2026년 12월 19일에 확인해 옮겼습니다. 이름, 원재료, 알레르기, 비건 여부는 공식 표기를 번역했고 설명은 직접 썼습니다. 자동으로 갱신되지 않으며 실시간 판매 여부를 보장하지 않습니다. 가격은 싣지 않습니다.
 
 - 메뉴가 바뀌면 `js/flavours.js`의 `FLAVOURS`와 `MENU` 날짜를 고친 뒤 빌드합니다.
-- 상품 사진은 사용 허가를 받은 것만 씁니다. 파일을 `images/flavours/`에 넣고 해당 상품의 `photo`에 파일명을 적은 뒤 빌드하면 상품명 대신 사진이 나옵니다.
+- 상품 사진: `node scripts/fetch-photos.js`로 공식 사진 11장을 `images/flavours/`에 내려받습니다. 허가 전 사진이라 Git에서 제외했고 `localhost`와 `127.0.0.1`에서만 표시됩니다.
+- 허가를 받은 사진을 공개하려면 `js/flavours.js`의 `APPROVED_PHOTOS`에 상품 id를, `.gitignore`에 예외를 추가한 뒤 빌드하고 사진을 커밋합니다.
 
 ## 예시 정보
 

@@ -1,10 +1,21 @@
 // 서브페이지 기능: 즐겨찾기, 검색/필터/정렬, 취향 테스트, 문의 내용 복사
 document.addEventListener("DOMContentLoaded", () => {
-  const { FLAVOURS, byId, inCategory, label, familyText, card } = window.Earnest;
+  const { LOCAL, FLAVOURS, nameTile, picture, byId, inCategory, label, familyText, card } = window.Earnest;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const base = document.body.dataset.base || "";
   const refreshAos = () => window.AOS?.refresh();
+
+  /* 로컬 미리보기: 내려받은 상품 사진을 표시하고, 파일이 없으면 상품명으로 되돌림 */
+  if (LOCAL) {
+    document.addEventListener("error", (e) => {
+      const id = e.target.dataset?.photo;
+      if (id) e.target.outerHTML = nameTile(byId(id));
+    }, true);
+    $$(".name-tile[data-photo]").forEach((el) => {
+      el.outerHTML = picture(byId(el.dataset.photo), base, Boolean(el.closest(".detail-art")));
+    });
+  }
 
   /* 즐겨찾기 (LocalStorage) */
   const KEY = "earnest:favourites";
