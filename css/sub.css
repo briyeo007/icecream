@@ -1,0 +1,278 @@
+/* 서브페이지 — 메인(style.css)의 폰트, 색상, 폭, 여백, 버튼 규칙을 그대로 따릅니다.
+   색상: #32373C #353439 #6B4F4F #F6F6F6 #F2F2F2 / 제목: Just Another Hand / 본문: Noto Sans KR */
+
+.sub main { font-size: 14px; line-height: 1.43; color: #000; }
+.sub h1, .sub .section-head h2, .sub .split-text h2, .sub .letter h2, .sub .shops h2, .sub .contact-grid h2 {
+  font-family: "Just Another Hand", "Noto Sans KR", cursive;
+  font-size: 50px;
+  font-weight: 400;
+  line-height: 1;
+}
+.sub main strong { display: block; font-size: 16px; font-weight: 500; line-height: 1.4; word-break: keep-all; }
+.sub main dd, .sub main li { word-break: keep-all; }
+.wrap { width: 82.222%; margin: 0 auto; }
+.section, .band { padding: 120px 0; }
+.band { background: #F2F2F2; }
+.band.dark { background: #32373C; color: #fff; }
+.center { text-align: center; }
+.section-head { text-align: center; margin-bottom: 50px; }
+.eyebrow { font-size: 14px; margin-bottom: 6px; }
+.body-text { max-width: 600px; margin: 0 auto; }
+.example-note, .source, .form-note { margin-top: 40px; font-size: 13px; color: #555; }
+.source a, .text-link, .profile a { text-decoration: underline; text-underline-offset: 4px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sub [hidden] { display: none !important; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 12px; }
+
+/* Hero */
+.page-hero { background: #F6F6F6; padding: 70px 0; }
+.page-hero h1 { margin: 4px 0 10px; color: #1B1B1B; }
+.page-hero .lead { max-width: 484px; }
+.hero-photo { margin-top: 40px; }
+.hero-photo img { width: 100%; height: 240px; object-fit: cover; }
+.hero-scoops { display: flex; justify-content: center; margin-top: 40px; }
+.hero-scoops img { width: 38%; height: auto; margin: 0 -3%; }
+.hero-scoops img:nth-child(2) { transform: translateY(-18px); z-index: 1; }
+.map { margin-top: 40px; }
+.map svg { width: 100%; height: auto; }
+.pins path { fill: #32373C; }
+.pins text { fill: #fff; font: 400 30px "Just Another Hand"; text-anchor: middle; }
+.pins a:hover path, .pins a:focus-visible path { fill: #6B4F4F; }
+
+/* 검색, 필터 */
+.finder { display: grid; gap: 16px; }
+.finder input, .finder select, .inquiry-form input, .inquiry-form select, .inquiry-form textarea {
+  width: 100%; height: 50px; padding: 0 20px;
+  background: #fff; color: #353439;
+  border: 1px solid transparent; border-radius: 0;
+  font: inherit; font-size: 16px;
+}
+.finder input::placeholder { color: #6b6b6b; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.sub button.chip:not(.menu-toggle) {
+  width: auto; margin: 0; padding: 0 18px;
+  background: #fff; color: #353439;
+  font-size: 14px; line-height: 44px;
+}
+.sub button.chip[aria-pressed="true"]:not(.menu-toggle) { background: #353439; color: #fff; }
+.result-count { margin: 30px 0 14px; color: #555; }
+
+/* 카드 — 메인 Our Picks 카드와 같은 구성 */
+.flavour-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.flavour-card { position: relative; background: #fff; text-align: center; }
+.flavour-card > a { display: block; height: 100%; padding: 40px 14px 26px; }
+.flavour-card .thumb { display: block; }
+.flavour-card .thumb img { width: auto; height: 127px; margin: 0 auto; transition: transform .4s cubic-bezier(.25, 1, .5, 1); }
+.flavour-card > a:hover img { transform: translateY(-8px) rotate(-3deg); }
+.card-meta { display: block; margin-top: 18px; font-size: 13px; color: #6B4F4F; }
+.flavour-card h2, .flavour-card h3, .flavour-card h4 { margin: 4px 0 8px; font-size: 16px; font-weight: 500; line-height: 22px; }
+.sub button.fav-btn:not(.menu-toggle) {
+  position: absolute; top: 4px; right: 4px;
+  width: 44px; height: 44px; margin: 0; padding: 10px;
+  background: none; line-height: 1;
+}
+.fav-btn path { fill: none; stroke: #6B4F4F; stroke-width: 1.6; }
+.fav-btn[aria-pressed="true"] path { fill: #6B4F4F; }
+.section .flavour-card { background: #F6F6F6; }
+.empty { padding: 60px 0; text-align: center; }
+
+/* 취향 테스트 */
+.quiz { max-width: 760px; margin: 0 auto; text-align: center; }
+.quiz fieldset { border: 0; margin-bottom: 44px; min-width: 0; }
+.quiz legend { width: 100%; font-size: 16px; font-weight: 500; }
+.quiz legend span { display: block; font: 400 50px/1 "Just Another Hand"; color: #6B4F4F; }
+.options { display: flex; gap: 8px; margin-top: 16px; }
+.options label { flex: 1; cursor: pointer; position: relative; }
+.options input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.options span { display: flex; align-items: center; justify-content: center; min-height: 54px; padding: 6px; background: #F2F2F2; word-break: keep-all; }
+.options input:checked + span { background: #353439; color: #fff; }
+.options input:focus-visible + span { outline: 3px solid #6B4F4F; outline-offset: 2px; }
+.sub .quiz .btn { margin-top: 0; }
+.quiz-result { margin-top: 70px; scroll-margin-top: 130px; outline: none; }
+.quiz-result h3 { margin-bottom: 24px; text-align: center; font-size: 20px; font-weight: 500; }
+
+/* 상세 */
+.detail { padding: 40px 0 100px; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; color: #555; }
+.crumbs a { text-decoration: underline; text-underline-offset: 4px; }
+.detail-grid { margin-top: 24px; display: grid; gap: 36px; }
+.detail-art { background: #F6F6F6; padding: 40px 0; }
+.detail-art img { height: 260px; width: auto; margin: 0 auto; }
+.detail-info h1 small { display: block; margin-top: 6px; font: 500 18px/1.4 "Noto Sans KR", sans-serif; }
+.sub .detail-info strong { margin: 18px 0 10px; }
+.taste { margin: 30px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; }
+.taste div { display: flex; justify-content: space-between; align-items: center; }
+.dots { display: flex; gap: 5px; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: #000; opacity: .12; }
+.dots .on { background: #6B4F4F; opacity: 1; }
+.facts div, .profile div { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #ddd; }
+.facts dt, .profile dt { flex: 0 0 90px; font-weight: 500; }
+.sub .fav-text[aria-pressed="true"] { background: #6B4F4F; }
+.pager { display: flex; justify-content: space-between; margin-top: 50px; font-size: 16px; font-weight: 500; }
+.pager span { display: block; font-size: 13px; font-weight: 400; color: #555; }
+.pager a:last-child { text-align: right; }
+
+/* Community */
+.road { counter-reset: road; display: grid; gap: 34px; }
+.road li { counter-increment: road; position: relative; padding-left: 70px; }
+.road li::before { content: counter(road); position: absolute; left: 0; top: 0; width: 46px; font: 400 60px/1 "Just Another Hand"; color: #6B4F4F; }
+.road h3, .ledger dt, .seasons h3, .caterings h3 { font-size: 18px; font-weight: 700; line-height: 26px; margin-bottom: 6px; }
+.split { display: grid; gap: 36px; align-items: center; }
+.split-photo img { width: 100%; height: 240px; object-fit: cover; }
+.split-text h2 { margin-bottom: 14px; }
+.sub .split-text strong { margin-bottom: 14px; }
+.split-text p + p { margin-top: 12px; }
+.ledger div { padding: 26px 0; border-top: 1px solid #353439; }
+.ledger div:last-child { border-bottom: 1px solid #353439; }
+
+/* Commitment */
+.promises { display: grid; gap: 40px; }
+.promises h3 { display: inline-block; padding: 4px 14px; background: #32373C; color: #fff; font-size: 14px; font-weight: 500; }
+.sub .promises strong { margin: 14px 0 8px; font-size: 18px; }
+.loop { display: grid; gap: 14px; counter-reset: loop; }
+.loop li { counter-increment: loop; display: flex; align-items: center; gap: 18px; font-size: 16px; }
+.loop li::before { content: counter(loop); display: grid; place-items: center; flex: none; width: 64px; height: 64px; border: 2px solid #fff; border-radius: 50%; font: 400 36px/1 "Just Another Hand"; }
+.figure { text-align: center; }
+.figure b { display: block; font: 400 160px/1 "Just Another Hand"; color: #6B4F4F; }
+
+/* Events */
+.seasons li { display: grid; gap: 10px; padding: 30px 0; border-top: 1px solid #353439; }
+.seasons li:last-child { border-bottom: 1px solid #353439; }
+.season { font-size: 30px; font-weight: 700; line-height: 1.2; color: #6B4F4F; }
+.seasons a { justify-self: start; text-decoration: underline; text-underline-offset: 4px; }
+.caterings { display: grid; gap: 16px; }
+.caterings article { background: #fff; padding: 36px 20px; text-align: center; }
+.trio { display: flex; justify-content: center; margin-top: 24px; }
+.trio li { flex: 1; font-size: 13px; }
+.trio img { width: auto; height: 100px; margin: 0 auto 10px; }
+.trio a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+
+/* About, Locations, Contact, 404 */
+.letter { max-width: 720px; }
+.letter h2 { margin-bottom: 20px; }
+.letter p + p { margin-top: 14px; }
+.shops { display: grid; gap: 50px; }
+.shops article { scroll-margin-top: 130px; }
+.shops article:target h2 { color: #6B4F4F; }
+.shops h2 { margin-bottom: 10px; }
+.text-link { display: inline-block; margin-top: 14px; }
+.contact-grid { display: grid; gap: 60px; }
+.profile { margin-top: 24px; border-bottom: 1px solid #ddd; }
+.profile dd { min-width: 0; overflow-wrap: anywhere; }
+.disclaimer { margin-top: 24px; }
+.inquiry-form label { display: block; margin: 0 0 8px; font-weight: 500; }
+.inquiry-form input, .inquiry-form select, .inquiry-form textarea { margin-bottom: 20px; background: #F2F2F2; }
+.inquiry-form textarea { height: auto; padding: 16px 20px; line-height: 1.5; resize: vertical; }
+.sub .inquiry-form .btn { margin-top: 0; }
+.form-note { margin-top: 16px; }
+.not-found { padding: 70px 0 120px; text-align: center; background: #F6F6F6; }
+.not-found img { margin: 0 auto 30px; }
+.not-found h1 { margin: 4px 0 10px; }
+.not-found .actions { justify-content: center; }
+
+@media (min-width: 768px) {
+  .sub main { font-size: 18px; line-height: 1.5; }
+  .sub .section-head h2, .sub .split-text h2, .sub .letter h2, .sub .shops h2, .sub .contact-grid h2, .sub .detail h1 { font-size: 60px; }
+  .sub .page-hero h1, .sub .not-found h1 { font-size: 90px; }
+  .sub main strong { font-size: 22px; }
+  .eyebrow { font-size: 18px; }
+  .wrap { width: 86.979%; }
+  .example-note, .source, .form-note { font-size: 15px; }
+  .form-note { margin-top: 20px; }
+
+  .page-hero { padding: 90px 0; }
+  .page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+  .page-hero.compact .wrap { display: block; }
+  .page-hero.compact .lead { max-width: 640px; }
+  .hero-photo, .hero-scoops, .map { margin-top: 0; }
+  .hero-photo img { height: 360px; }
+
+  .finder { grid-template-columns: 1fr 160px; }
+  .finder .chips { grid-row: 2; grid-column: 1 / -1; }
+  .finder input, .finder select { height: 65px; font-size: 18px; }
+  .sub button.chip:not(.menu-toggle) { font-size: 18px; line-height: 50px; padding: 0 26px; }
+  .flavour-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .flavour-card > a { padding: 46px 22px 34px; }
+  .flavour-card .thumb img { height: 168px; }
+  .flavour-card h2, .flavour-card h3, .flavour-card h4 { font-size: 22px; line-height: 1.3; }
+  .flavour-card p { font-size: 16px; }
+  .card-meta { font-size: 15px; }
+
+  .quiz legend { font-size: 22px; }
+  .quiz legend span { font-size: 60px; }
+  .options { gap: 16px; }
+  .options span { min-height: 65px; }
+  .quiz-result h3 { font-size: 22px; }
+
+  .detail { padding: 50px 0 130px; }
+  .detail-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
+  .detail-art { display: grid; place-items: center; align-self: start; padding: 70px 0; }
+  .detail-art img { height: 330px; }
+  .detail-info h1 small { font-size: 22px; }
+  .facts dt { flex-basis: 120px; }
+  .dots i { width: 13px; height: 13px; }
+  .taste { grid-template-columns: 1fr; }
+  .pager { font-size: 20px; }
+  .pager span { font-size: 16px; }
+
+  .road { grid-template-columns: 1fr 1fr; gap: 50px 40px; }
+  .road h3, .ledger dt, .seasons h3, .caterings h3 { font-size: 20px; }
+  .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .split-photo img { height: 420px; }
+  .ledger div { display: grid; grid-template-columns: 220px 1fr; gap: 30px; padding: 34px 0; }
+  .promises { grid-template-columns: 1fr 1fr; gap: 60px 50px; }
+  .promises h3 { font-size: 18px; }
+  .sub .promises strong { font-size: 22px; }
+  .loop { grid-template-columns: repeat(5, 1fr); text-align: center; }
+  .loop li { flex-direction: column; font-size: 18px; position: relative; }
+  .loop li::before { width: 88px; height: 88px; font-size: 50px; }
+  .loop li + li::after { content: ""; position: absolute; top: 44px; right: calc(50% + 52px); width: calc(100% - 90px); border-top: 2px dashed #fff; opacity: .6; }
+  .figure b { font-size: 220px; }
+  .seasons li { grid-template-columns: 110px 1fr 150px; align-items: center; padding: 40px 0; }
+  .season { font-size: 40px; }
+  .seasons a { justify-self: end; }
+  .caterings { gap: 20px; }
+  .trio li { font-size: 16px; }
+  .trio img { height: 130px; }
+  .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; }
+  .inquiry-form input, .inquiry-form select { height: 65px; }
+  .inquiry-form input, .inquiry-form select, .inquiry-form textarea { font-size: 18px; }
+}
+
+@media (min-width: 1024px) {
+  .wrap { width: 89.746%; }
+  .section, .band { padding: 150px 0; }
+  .sub .page-hero h1, .sub .not-found h1 { font-size: 120px; }
+  .page-hero { padding: 110px 0; }
+  .hero-photo img { height: 420px; }
+  .flavour-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .flavour-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .finder { grid-template-columns: 1fr auto 170px; align-items: center; }
+  .finder .chips { grid-row: auto; grid-column: auto; }
+  .sub button.chip:not(.menu-toggle) { line-height: 65px; }
+  .detail-grid { gap: 78px; }
+  .detail-art { padding: 110px 0; }
+  .detail-art img { height: 440px; }
+  .taste { grid-template-columns: 1fr 1fr; }
+  .road { grid-template-columns: repeat(4, 1fr); }
+  .road li { padding: 80px 0 0; }
+  .road li::before { font-size: 80px; }
+  .road li:nth-child(even) { margin-top: 50px; }
+  .split { gap: 78px; }
+  .caterings { grid-template-columns: repeat(3, 1fr); }
+  .trio img { height: 110px; }
+  .promises { gap: 80px 78px; }
+  .shops { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { gap: 100px; }
+}
+
+@media (min-width: 1600px) {
+  .wrap { width: 1434px; }
+  .letter { width: 720px; }
+  .hero-photo img { height: 480px; }
+}
+
+@media (max-width: 767px) {
+  /* 2열 그리드에서 세 번째 추천 카드가 혼자 남지 않도록 */
+  .flavour-grid.three li:last-child { grid-column: 1 / -1; }
+}

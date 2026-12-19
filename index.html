@@ -4,40 +4,60 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Earnest Ice Cream</title>
+  <meta name="description" content="작은 한 스쿱이 하루를 환하게. Earnest Ice Cream을 소재로 만든 비상업 포트폴리오 웹사이트입니다.">
+  <link rel="canonical" href="https://ungjunicecream.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Earnest Ice Cream — Portfolio Project">
+  <meta property="og:title" content="Earnest Ice Cream">
+  <meta property="og:description" content="작은 한 스쿱이 하루를 환하게. Earnest Ice Cream을 소재로 만든 비상업 포트폴리오 웹사이트입니다.">
+  <meta property="og:url" content="https://ungjunicecream.com/">
+  <meta property="og:image" content="https://ungjunicecream.com/images/og.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#32373C">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&family=Noto+Sans+KR:wght@100..900&display=swap" rel="stylesheet">
-  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <!-- 화살표 디자인 유지를 위해 CSS는 10.3.1, 스크립트는 보안 패치된 버전을 사용 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10.3.1/swiper-bundle.min.css" integrity="sha384-WDy11dc+3v52BOTt9WHuWenX6bjqGVBwYrU4XtgPIrneMtg1bXhpmWEZECSNrasO" crossorigin="anonymous">
   <link rel="stylesheet" href="css/style.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@12.2.0/swiper-bundle.min.js" integrity="sha384-TmUUNA9gRm9TspAqMh20CdxlcwkNFW3UyIOibSljonhpJ1UfGenJDyQvO/EbWwpW" crossorigin="anonymous"></script>
   <script defer src="js/main.js"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
 
   <!-- Header -->
   <header>
     <div class="header">
-      <h1>
-        <a href="#">
-          <img src="images/EARNEST ICE CREAM.png" alt="Earnest Ice Cream 로고">
+      <h1 class="site-logo">
+        <a href="./">
+          <img src="images/EARNEST%20ICE%20CREAM.png" alt="Earnest Ice Cream 홈" width="128" height="70">
         </a>
       </h1>
 
       <!-- 햄버거 버튼 -->
-      <button class="menu-toggle" aria-label="메뉴 열기/닫기">
+      <button type="button" class="menu-toggle" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="site-menu">
         <span>메뉴버튼</span>
         <span></span>
         <span></span>
       </button>
 
-      <div class="menu-container">
-        <nav>
+      <div class="menu-container" id="site-menu">
+        <nav aria-label="주 메뉴">
           <ul>
-            <li><a href="#">Our Flavours</a></li>
-            <li><a href="#">Community</a></li>
-            <li><a href="#">Events</a></li>
-            <li><a href="#">About</a></li>
+            <li><a href="flavours.html">Our Flavours</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="menu-more"><a href="commitment.html">Our Commitment</a></li>
+            <li class="menu-more"><a href="locations.html">Locations</a></li>
+            <li class="menu-more"><a href="favourites.html">Favourites</a></li>
+            <li class="menu-more"><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
       </div>
@@ -45,7 +65,7 @@
   </header>
 
   <!-- Hero -->
-  <main>
+  <main id="main">
     <section id="hero">
       <div class="inner">
         <div class="hero-text">
@@ -55,7 +75,7 @@
             작은 한 스쿱이 사람들의 하루를 환하게 밝히고 웃음을 짓게 하며,
             함께하는 순간을 더 특별하고 빛나게 만듭니다.
           </p>
-          <a href="#" class="btn" data-aos="flip-down" data-aos-delay="900">자세히보기</a>
+          <a href="flavours.html" class="btn" data-aos="flip-down" data-aos-delay="900">자세히보기</a>
         </div>
 
         <!-- 이미지 추가 -->
@@ -126,19 +146,19 @@
       <div class="picks-swiper">
         <div class="swiper-wrapper">
           <div class="swiper-slide">
-            <a href="#" data-aos="flip-left">
+            <a href="flavours/cookies-and-cream.html" data-aos="flip-left">
               <span class="thumb">
-                <img src="images/cookie.png" alt="쿠키&크림">
+                <img src="images/cookie.webp" width="428" height="575" loading="lazy" alt="쿠키&amp;크림">
               </span>
-              <h3>쿠키&크림</h3>
+              <h3>쿠키&amp;크림</h3>
               <p>진한 초콜릿과 바삭한 식감의 유기농 바닐라 크림 쿠키입니다.</p>
             </a>
           </div>
 
           <div class="swiper-slide">
-            <a href="#" data-aos="flip-left" data-aos-delay="300">
+            <a href="flavours/mint-chip.html" data-aos="flip-left" data-aos-delay="300">
               <span class="thumb">
-                <img src="images/mintchip.png" alt="민트칩">
+                <img src="images/mintchip.webp" width="833" height="1109" loading="lazy" alt="민트칩">
               </span>
               <h3>민트칩</h3>
               <p>시원한 민트향과 달콤한 초콜릿칩이 어우러집니다.</p>
@@ -146,9 +166,9 @@
           </div>
 
           <div class="swiper-slide">
-            <a href="#" data-aos="flip-left" data-aos-delay="600">
+            <a href="flavours/salted-caramel.html" data-aos="flip-left" data-aos-delay="600">
               <span class="thumb">
-                <img src="images/salted.png" alt="솔티드 카라멜">
+                <img src="images/salted.webp" width="433" height="582" loading="lazy" alt="솔티드 카라멜">
               </span>
               <h3>솔티드 카라멜</h3>
               <p>Earnest 클래식, 깊은 캐러멜 풍미와 바다소금이 어우러진 맛입니다.</p>
@@ -179,7 +199,7 @@
         우리는 단순히 아이스크림을 만드는 것이 아니라, 지역 사회와 연결되고 지속
         가능한 방식을 실천하는 브랜드가 되기를 꿈꿉니다.
       </p>
-      <a href="#" class="btn" data-aos="zoom-in" data-aos-delay="400">자세히보기</a>
+      <a href="about.html" class="btn" data-aos="zoom-in" data-aos-delay="400">자세히보기</a>
     </div>
   </section>
 
@@ -199,7 +219,7 @@
             DEI와 지역 협력, 생산자 지원을 통해 식품 시스템을 강화하며,
             재활용 확대와 학습 문화, 공정한 노동과 투명 경영을 추구합니다.
           </p>
-          <a href="#" class="btn" data-aos="zoom-out-left" data-aos-delay="400">자세히보기</a>
+          <a href="commitment.html" class="btn" data-aos="zoom-out-left" data-aos-delay="400">자세히보기</a>
         </div>
       </div>
 
@@ -214,7 +234,7 @@
               우리는 지역 단체와 농가와의 파트너십, 지속가능성과 포용을 위한 작은 실천을 통해 일상의 기쁨을 나누고 더 나은 변화를 만듭니다.
               함께 배우고, 함께 즐기며, 함께 책임지는 것—그게 우리가 지향하는 커뮤니티의 모습입니다.
             </p>
-            <a href="#" class="btn" data-aos="zoom-out-right" data-aos-delay="300">자세히보기</a>
+            <a href="community.html" class="btn" data-aos="zoom-out-right" data-aos-delay="300">자세히보기</a>
           </div>
       </div>
 
@@ -229,7 +249,7 @@
               소중한 생일파티부터 로맨틱한 웨딩, 즐거운 기업 행사까지—어떤 자리에도 어울리는 달콤한 아이스크림을 준비해드립니다.
               맞춤 케이터링 서비스로 손님들에게 잊지 못할 즐거움과 특별한 경험을 선사하세요.
             </p>
-            <a href="#" class="btn" data-aos="fade-up" data-aos-delay="200">자세히보기</a>
+            <a href="events.html" class="btn" data-aos="fade-up" data-aos-delay="200">자세히보기</a>
           </div>
       </div>
 
@@ -245,23 +265,23 @@
     <div class="instagram-swiper" >
       <div class="swiper-wrapper">
         <div class="swiper-slide" data-aos="fade-up" data-aos-delay="300">
-          <a href="./images/idea.png">
-            <span class="thumb"><img src="./images/idea.png" alt="Instagram post 1"></span>
+          <a href="flavours/blueberry-corn.html">
+            <span class="thumb"><img src="images/idea.webp" alt="옥수수와 블루베리 위에 놓인 아이스크림 콘" width="258" height="248" loading="lazy"></span>
           </a>
         </div>
         <div class="swiper-slide" data-aos="fade-up" data-aos-delay="400">
-          <a href="./images/image 23.png">
-            <span class="thumb"><img src="./images/image 23.png" alt="Instagram post 2"></span>
+          <a href="flavours/key-lime-pie.html">
+            <span class="thumb"><img src="images/image-23.webp" alt="라임과 크래커 크럼블 위의 아이스크림 스쿱" width="258" height="248" loading="lazy"></span>
           </a>
         </div>
         <div class="swiper-slide" data-aos="fade-up" data-aos-delay="500">
-          <a href="./images/image 24.png">
-            <span class="thumb"><img src="./images/image 24.png" alt="Instagram post 3"></span>
+          <a href="flavours/strawberry-basil.html">
+            <span class="thumb"><img src="images/image-24.webp" alt="딸기와 바질 옆에 놓인 분홍색 아이스크림" width="258" height="248" loading="lazy"></span>
           </a>
         </div>
         <div class="swiper-slide" data-aos="fade-up" data-aos-delay="600">
-          <a href="./images/image 27.png">
-            <span class="thumb"><img src="./images/image 27.png" alt="Instagram post 4"></span>
+          <a href="flavours/orange-creamsicle.html">
+            <span class="thumb"><img src="images/image-27.webp" alt="오렌지색 막대 아이스크림 사이의 아이스크림 병" width="258" height="248" loading="lazy"></span>
           </a>
         </div>
         
@@ -272,7 +292,7 @@
     </div>
 <div class="swiper-button-prev"></div>
       <div class="swiper-button-next"></div>
-    <a href="#" class="btn" data-aos="fade-up" data-aos-delay="700">자세히보기</a>
+    <a href="flavours.html" class="btn" data-aos="fade-up" data-aos-delay="700">자세히보기</a>
     
   </div>
   
@@ -290,12 +310,15 @@
         Have Question in Mind? <br>
         Let us help you
       </h2>
-      <form data-aos="zoom-in">
+      <form action="contact.html" method="get" data-aos="zoom-in">
         <label for="question">질문을 넣어주세요</label>
         <input
           type="text"
           id="question"
           name="question"
+          aria-label="질문"
+          maxlength="1500"
+          required
           placeholder="질문을 넣어주세요">
         <button type="submit">보내기</button>
       </form>
@@ -306,21 +329,24 @@
   <footer>
     <div class="footer-inner">
       <span class="logo"></span>
-      <p class="address"><span>본사 주소</span> Earnest Ice Cream HQ – Vancouver, BC</p>
-      <p><span class="time">영업시간</span> 월–일 12:00 ~ 22:00</p>
+      <p class="address"><span>제작</span> Designed &amp; Developed by Brian Ungjun Yeo.</p>
+      <p class="notice"><span class="time">안내</span> This is an independent, non-commercial portfolio project and is not affiliated with Earnest Ice Cream.</p>
+
+      <ul class="footer-links">
+        <li><a href="commitment.html">Our Commitment</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="favourites.html">Favourites</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
 
       <div class="social">
-        <a href="https://www.instagram.com/earnesticecream/" target="_blank" rel="noopener noreferrer" title="새창">인스타그램</a>
-        <a href="https://www.facebook.com/EarnestIceCream" target="_blank" rel="noopener noreferrer" title="새창">페이스북</a>
-        <a href="https://www.tiktok.com/@earnesticecream" target="_blank" rel="noopener noreferrer" title="새창">틱톡</a>
+        <a href="https://www.instagram.com/earnesticecream/" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 인스타그램</a>
+        <a href="https://www.facebook.com/EarnestIceCream" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 페이스북</a>
+        <a href="https://www.tiktok.com/@earnesticecream" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 틱톡</a>
       </div>
 
       <p>Earnest Ice Cream © 2025</p>
     </div>
   </footer>
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init();
-</script>
 </body>
 </html>

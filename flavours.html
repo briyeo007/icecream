@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Flavours | Earnest Ice Cream</title>
+  <meta name="description" content="클래식, 시즌, 비건까지 24가지 아이스크림 예시 상품을 검색하고 취향 테스트로 나에게 맞는 맛을 찾아보세요.">
+  <link rel="canonical" href="https://ungjunicecream.com/flavours.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Earnest Ice Cream — Portfolio Project">
+  <meta property="og:title" content="Our Flavours">
+  <meta property="og:description" content="클래식, 시즌, 비건까지 24가지 아이스크림 예시 상품을 검색하고 취향 테스트로 나에게 맞는 맛을 찾아보세요.">
+  <meta property="og:url" content="https://ungjunicecream.com/flavours.html">
+  <meta property="og:image" content="https://ungjunicecream.com/images/og.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#32373C">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&amp;family=Noto+Sans+KR:wght@100..900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sub.css">
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+  <script defer src="js/flavours.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="sub" data-base="">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header>
+    <div class="header">
+      <div class="site-logo">
+        <a href="./">
+          <img src="images/EARNEST%20ICE%20CREAM.png" alt="Earnest Ice Cream 홈" width="128" height="70">
+        </a>
+      </div>
+
+      <!-- 햄버거 버튼 -->
+      <button type="button" class="menu-toggle" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="site-menu">
+        <span>메뉴버튼</span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="menu-container" id="site-menu">
+        <nav aria-label="주 메뉴">
+          <ul>
+            <li><a href="flavours.html" aria-current="page">Our Flavours</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="menu-more"><a href="commitment.html">Our Commitment</a></li>
+            <li class="menu-more"><a href="locations.html">Locations</a></li>
+            <li class="menu-more"><a href="favourites.html">Favourites</a></li>
+            <li class="menu-more"><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero ">
+      <div class="wrap">
+        <div class="page-hero-text">
+          <p class="eyebrow" data-aos="fade-right">오늘은 어떤 맛을 고를까요</p>
+          <h1 data-aos="fade-left" data-aos-delay="150">Our Flavours</h1>
+          <p class="lead" data-aos="fade-up" data-aos-delay="300">늘 곁에 있는 클래식, 계절이 데려온 한정 맛, 우유 없이도 진한 비건까지. 스물네 가지 스쿱을 한자리에 모았습니다.</p>
+        </div>
+        <div class="hero-scoops" data-aos="fade-left" data-aos-delay="300"><img src="images/flavours/blueberry-corn.svg" alt="" width="200" height="220"><img src="images/flavours/strawberry-milk.svg" alt="" width="200" height="220"><img src="images/flavours/matcha-oat.svg" alt="" width="200" height="220"></div>
+      </div>
+    </section>
+    <section class="band" id="list" aria-label="아이스크림 목록">
+      <div class="wrap">
+        <form class="finder" role="search">
+          <input type="search" id="q" name="q" placeholder="맛이나 재료를 검색하세요" aria-label="아이스크림 검색" autocomplete="off">
+          <div class="chips" role="group" aria-label="카테고리">
+            <button type="button" class="chip" data-cat="" aria-pressed="true">전체</button>
+            <button type="button" class="chip" data-cat="classic" aria-pressed="false">클래식</button>
+            <button type="button" class="chip" data-cat="seasonal" aria-pressed="false">시즌</button>
+            <button type="button" class="chip" data-cat="vegan" aria-pressed="false">비건</button>
+          </div>
+          <select id="sort" name="sort" aria-label="정렬">
+            <option value="">추천순</option>
+            <option value="name">이름순</option>
+            <option value="sweet">달콤한 순</option>
+            <option value="tart">상큼한 순</option>
+            <option value="rich">진한 순</option>
+          </select>
+        </form>
+        <p class="result-count" role="status">24가지 맛</p>
+        <ul class="flavour-grid" id="grid">
+<li class="flavour-card" data-id="cookies-and-cream">
+  <a href="flavours/cookies-and-cream.html">
+    <span class="thumb"><img src="images/flavours/cookies-and-cream.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>쿠키&amp;크림</h2>
+    <p>진한 초콜릿 쿠키를 큼직하게 부숴 넣은 바닐라 크림입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="cookies-and-cream" aria-pressed="false" aria-label="쿠키&amp;크림 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="mint-chip">
+  <a href="flavours/mint-chip.html">
+    <span class="thumb"><img src="images/flavours/mint-chip.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>민트칩</h2>
+    <p>시원한 민트향과 달콤한 초콜릿칩이 어우러집니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="mint-chip" aria-pressed="false" aria-label="민트칩 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="salted-caramel">
+  <a href="flavours/salted-caramel.html">
+    <span class="thumb"><img src="images/flavours/salted-caramel.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>솔티드 카라멜</h2>
+    <p>깊은 캐러멜 풍미와 바다소금이 어우러진 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="salted-caramel" aria-pressed="false" aria-label="솔티드 카라멜 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="vanilla-bean">
+  <a href="flavours/vanilla-bean.html">
+    <span class="thumb"><img src="images/flavours/vanilla-bean.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>바닐라빈</h2>
+    <p>바닐라빈 씨앗이 콕콕 박힌, 가장 기본에 충실한 한 스쿱입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="vanilla-bean" aria-pressed="false" aria-label="바닐라빈 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="dark-chocolate">
+  <a href="flavours/dark-chocolate.html">
+    <span class="thumb"><img src="images/flavours/dark-chocolate.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>다크 초콜릿</h2>
+    <p>카카오의 쌉싸름함을 앞세운 진하고 묵직한 초콜릿입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="dark-chocolate" aria-pressed="false" aria-label="다크 초콜릿 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="roasted-coffee">
+  <a href="flavours/roasted-coffee.html">
+    <span class="thumb"><img src="images/flavours/roasted-coffee.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>로스티드 커피</h2>
+    <p>갓 내린 커피의 고소함을 그대로 얼린 듯한 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="roasted-coffee" aria-pressed="false" aria-label="로스티드 커피 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="strawberry-milk">
+  <a href="flavours/strawberry-milk.html">
+    <span class="thumb"><img src="images/flavours/strawberry-milk.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>딸기 우유</h2>
+    <p>으깬 딸기와 우유를 섞은, 어릴 적 그 분홍색 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="strawberry-milk" aria-pressed="false" aria-label="딸기 우유 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="toasted-hazelnut">
+  <a href="flavours/toasted-hazelnut.html">
+    <span class="thumb"><img src="images/flavours/toasted-hazelnut.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">클래식</span>
+    <h2>구운 헤이즐넛</h2>
+    <p>오븐에서 막 꺼낸 헤이즐넛의 고소함을 담았습니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="toasted-hazelnut" aria-pressed="false" aria-label="구운 헤이즐넛 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="strawberry-basil">
+  <a href="flavours/strawberry-basil.html">
+    <span class="thumb"><img src="images/flavours/strawberry-basil.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 봄</span>
+    <h2>딸기 바질</h2>
+    <p>잘 익은 딸기에 바질의 초록 향을 더한 봄의 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="strawberry-basil" aria-pressed="false" aria-label="딸기 바질 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="cherry-blossom">
+  <a href="flavours/cherry-blossom.html">
+    <span class="thumb"><img src="images/flavours/cherry-blossom.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 봄</span>
+    <h2>벚꽃 체리</h2>
+    <p>은은한 꽃향과 체리 리플이 겹겹이 이어집니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="cherry-blossom" aria-pressed="false" aria-label="벚꽃 체리 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="blueberry-corn">
+  <a href="flavours/blueberry-corn.html">
+    <span class="thumb"><img src="images/flavours/blueberry-corn.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 여름</span>
+    <h2>블루베리 콘</h2>
+    <p>달큰한 여름 옥수수와 블루베리가 만난 의외의 조합입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="blueberry-corn" aria-pressed="false" aria-label="블루베리 콘 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="key-lime-pie">
+  <a href="flavours/key-lime-pie.html">
+    <span class="thumb"><img src="images/flavours/key-lime-pie.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 여름</span>
+    <h2>키 라임 파이</h2>
+    <p>새콤한 라임 크림에 통밀 크래커를 부숴 넣었습니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="key-lime-pie" aria-pressed="false" aria-label="키 라임 파이 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="peach-crumble">
+  <a href="flavours/peach-crumble.html">
+    <span class="thumb"><img src="images/flavours/peach-crumble.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 여름</span>
+    <h2>복숭아 크럼블</h2>
+    <p>구운 복숭아와 바삭한 오트 크럼블이 가득합니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="peach-crumble" aria-pressed="false" aria-label="복숭아 크럼블 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="sweet-pumpkin">
+  <a href="flavours/sweet-pumpkin.html">
+    <span class="thumb"><img src="images/flavours/sweet-pumpkin.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 가을</span>
+    <h2>단호박 스파이스</h2>
+    <p>찐 단호박에 시나몬과 생강을 살짝 더했습니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="sweet-pumpkin" aria-pressed="false" aria-label="단호박 스파이스 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="honey-fig">
+  <a href="flavours/honey-fig.html">
+    <span class="thumb"><img src="images/flavours/honey-fig.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 가을</span>
+    <h2>무화과 허니</h2>
+    <p>꿀에 졸인 무화과의 씨앗이 톡톡 씹힙니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="honey-fig" aria-pressed="false" aria-label="무화과 허니 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="candy-cane">
+  <a href="flavours/candy-cane.html">
+    <span class="thumb"><img src="images/flavours/candy-cane.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">시즌 · 겨울</span>
+    <h2>캔디 케인</h2>
+    <p>페퍼민트 사탕을 부숴 넣은 겨울의 반짝이는 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="candy-cane" aria-pressed="false" aria-label="캔디 케인 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="orange-creamsicle">
+  <a href="flavours/orange-creamsicle.html">
+    <span class="thumb"><img src="images/flavours/orange-creamsicle.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>오렌지 크림시클</h2>
+    <p>상큼한 오렌지와 코코넛 크림이 반반 섞인 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="orange-creamsicle" aria-pressed="false" aria-label="오렌지 크림시클 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="coconut-mango">
+  <a href="flavours/coconut-mango.html">
+    <span class="thumb"><img src="images/flavours/coconut-mango.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>코코넛 망고</h2>
+    <p>부드러운 코코넛에 잘 익은 망고를 듬뿍 넣었습니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="coconut-mango" aria-pressed="false" aria-label="코코넛 망고 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="black-sesame">
+  <a href="flavours/black-sesame.html">
+    <span class="thumb"><img src="images/flavours/black-sesame.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>흑임자</h2>
+    <p>볶은 흑임자를 곱게 갈아 낸 깊고 고소한 맛입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="black-sesame" aria-pressed="false" aria-label="흑임자 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="raspberry-sorbet">
+  <a href="flavours/raspberry-sorbet.html">
+    <span class="thumb"><img src="images/flavours/raspberry-sorbet.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>라즈베리 소르베</h2>
+    <p>라즈베리 그 자체에 가까운, 새콤하고 맑은 소르베입니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="raspberry-sorbet" aria-pressed="false" aria-label="라즈베리 소르베 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="matcha-oat">
+  <a href="flavours/matcha-oat.html">
+    <span class="thumb"><img src="images/flavours/matcha-oat.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>말차 오트</h2>
+    <p>말차의 기분 좋은 쌉싸름함을 오트가 감싸 줍니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="matcha-oat" aria-pressed="false" aria-label="말차 오트 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="peanut-chocolate">
+  <a href="flavours/peanut-chocolate.html">
+    <span class="thumb"><img src="images/flavours/peanut-chocolate.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>피넛 초콜릿</h2>
+    <p>초콜릿 사이로 짭짤한 땅콩버터 리플이 흐릅니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="peanut-chocolate" aria-pressed="false" aria-label="피넛 초콜릿 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="lemon-ginger">
+  <a href="flavours/lemon-ginger.html">
+    <span class="thumb"><img src="images/flavours/lemon-ginger.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>레몬 진저</h2>
+    <p>레몬의 산미 끝에 생강의 따뜻함이 남습니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="lemon-ginger" aria-pressed="false" aria-label="레몬 진저 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+<li class="flavour-card" data-id="cardamom-pear">
+  <a href="flavours/cardamom-pear.html">
+    <span class="thumb"><img src="images/flavours/cardamom-pear.svg" alt="" width="200" height="220" loading="lazy"></span>
+    <span class="card-meta">비건</span>
+    <h2>카다멈 배</h2>
+    <p>아삭한 배에 카다멈의 이국적인 향을 입혔습니다.</p>
+  </a>
+  <button type="button" class="fav-btn" data-fav="cardamom-pear" aria-pressed="false" aria-label="카다멈 배 즐겨찾기"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9z"/></svg></button>
+</li>
+        </ul>
+        <div class="empty" id="no-result" hidden>
+          <p>찾으시는 맛이 아직 없습니다. 다른 재료로 검색해 보세요.</p>
+          <button type="button" class="btn" id="reset">전체 보기</button>
+        </div>
+        <p class="example-note">포트폴리오를 위해 구성한 예시 상품이며, 실제 Earnest Ice Cream의 판매 상품이나 성분 정보가 아닙니다.</p>
+      </div>
+    </section>
+
+    <section class="section" id="taste-test">
+      <div class="wrap">
+        <div class="section-head" data-aos="fade-up">
+          <p class="eyebrow">네 가지 질문으로 찾는 나의 한 스쿱</p>
+          <h2>Find Your Scoop</h2>
+        </div>
+        <form class="quiz">
+          <fieldset>
+            <legend><span aria-hidden="true">1</span>지금 가장 끌리는 첫 느낌은?</legend>
+            <div class="options"><label><input type="radio" name="first" value="0" required><span>달콤하게</span></label><label><input type="radio" name="first" value="1" required><span>상큼하게</span></label><label><input type="radio" name="first" value="2" required><span>고소하게</span></label></div>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">2</span>입안에서는 어떤 식감이 좋나요?</legend>
+            <div class="options"><label><input type="radio" name="texture" value="0" required><span>매끈하게</span></label><label><input type="radio" name="texture" value="1" required><span>조금 씹히게</span></label><label><input type="radio" name="texture" value="2" required><span>바삭하게</span></label></div>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">3</span>마지막 한 입의 여운은?</legend>
+            <div class="options"><label><input type="radio" name="finish" value="0" required><span>가볍게</span></label><label><input type="radio" name="finish" value="1" required><span>적당하게</span></label><label><input type="radio" name="finish" value="2" required><span>묵직하게</span></label></div>
+          </fieldset>
+          <fieldset>
+            <legend><span aria-hidden="true">4</span>우유가 들어가도 괜찮나요?</legend>
+            <div class="options"><label><input type="radio" name="milk" value="0" required><span>괜찮아요</span></label><label><input type="radio" name="milk" value="1" required><span>비건으로 주세요</span></label></div>
+          </fieldset>
+          <button type="submit" class="btn">결과 보기</button>
+        </form>
+        <div class="quiz-result" tabindex="-1" hidden>
+          <h3>이런 맛은 어떠세요?</h3>
+          <ul class="flavour-grid three"></ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="logo"></span>
+      <p class="address"><span>제작</span> Designed &amp; Developed by Brian Ungjun Yeo.</p>
+      <p class="notice"><span class="time">안내</span> This is an independent, non-commercial portfolio project and is not affiliated with Earnest Ice Cream.</p>
+
+      <ul class="footer-links">
+        <li><a href="commitment.html">Our Commitment</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="favourites.html">Favourites</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="social">
+        <a href="https://www.instagram.com/earnesticecream/" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 인스타그램</a>
+        <a href="https://www.facebook.com/EarnestIceCream" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 페이스북</a>
+        <a href="https://www.tiktok.com/@earnesticecream" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 틱톡</a>
+      </div>
+
+      <p>Earnest Ice Cream © 2025</p>
+    </div>
+  </footer>
+</body>
+</html>

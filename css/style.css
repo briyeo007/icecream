@@ -60,7 +60,7 @@ header {
   margin: 0 auto;
 }
 
-.header h1 img {
+.header .site-logo img {
   height: 60px;
   width: 99px;
 }
@@ -179,7 +179,7 @@ main {
   bottom: 25.2%;
    left: 0;
   transform: translateX(-50%);
-  background: url("../images/icecream.png") no-repeat center/contain;
+  background: url("../images/icecream.webp") no-repeat center/contain;
   background-size: contain;
   z-index: 0;
   pointer-events: none;
@@ -559,7 +559,7 @@ flex-shrink: 0;
    position: relative;
   width: 100%;
   height: 584px;
-  background: url("../images/about.png") center center / cover no-repeat;
+  background: url("../images/about.webp") center center / cover no-repeat;
   display: flex;
   align-items: center;
   color: #fff;
@@ -655,21 +655,21 @@ margin-bottom: 20px;
   }
 
   .bg_our-promise {
-    background-image: url("../images/commitment.png");
+    background-image: url("../images/commitment.webp");
     width: 296px;
     height: 232.374px;
     flex-shrink: 0;
   }
 
   .bg_community {
-    background-image: url("../images/community.png");
+    background-image: url("../images/community.webp");
     width: 296px;
     height: 232.374px;
     flex-shrink: 0;
   }
 
   .bg_events {
-    background-image: url("../images/events.png");
+    background-image: url("../images/events.webp");
     width: 296px;
     height: 232.374px;
     flex-shrink: 0;
@@ -958,7 +958,7 @@ footer {
   color: #FFFEFE;
   font-size: 14px;
   font-weight: 400;
-  height: 488px;
+  min-height: 488px;
 }
 
 footer .footer-inner {
@@ -1047,7 +1047,7 @@ footer .social a[href*="tiktok"] {
 } 
 
   
-  .header h1 img {
+  .header .site-logo img {
   height: 70px;
   width: 131px;
   margin-top: 12px;
@@ -1889,7 +1889,7 @@ footer .social {
 } 
 
   
-  .header h1 img {
+  .header .site-logo img {
   height: 70px;
   width: 131px;
   margin-top: 12px;
@@ -2737,7 +2737,7 @@ line-height: 20px; /* 142.857% */
 }
 
 footer {
-  height: 559px;
+  min-height: 559px;
 }
 
 footer .logo {
@@ -2988,4 +2988,72 @@ justify-items: center;
   margin-bottom: 8px;
   margin-top: 20px;
 }
+}
+
+/* ============ 멀티페이지 공통 추가 ============ */
+.skip-link {
+  position: fixed;
+  left: 10px;
+  top: -100px;
+  z-index: 2000;
+  padding: 14px 20px;
+  background: #fff;
+  color: #353439;
+}
+
+.skip-link:focus {
+  top: 10px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #6B4F4F;
+  outline-offset: 2px;
+}
+
+header a:focus-visible,
+header button:focus-visible,
+footer a:focus-visible {
+  outline-color: #fff;
+}
+
+.menu-container a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+footer .notice {
+  max-width: 560px;
+  line-height: 1.5;
+}
+
+footer .footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+}
+
+footer .footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (min-width:1024px){
+  /* 데스크톱 헤더는 기존 네 가지 메뉴만 유지 */
+  header .menu-more {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
