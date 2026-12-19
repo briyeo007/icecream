@@ -26,7 +26,9 @@ CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
 공식 사이트에서 사진의 재사용을 허락하는 문구를 찾지 못했습니다. 그래서 아래 사진은 로컬 미리보기에서만 쓰고(2026-12-19 다운로드), 저장소와 공개 사이트에는 넣지 않습니다. 일부는 파일명에 촬영자로 보이는 이름(NMouellic)이 있어 회사와 촬영자 모두에게 확인이 필요할 수 있습니다.
 
-| 상품 | 정보 출처 | 공식 사진 |
+사용 권한 상태 (2026-12-19): 공식 사진 11장 중 허가 확인 0장, 허가 미확인 11장. 따라서 운영 사이트에 공개한 공식 상품 사진은 없습니다.
+
+| 상품 | 정보 출처 | 공식 사진과 권한 상태 |
 | --- | --- | --- |
 | Whiskey Hazelnut | [상품 페이지](https://earnesticecream.com/flavours/whiskey-hazelnut/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_whiskey_hazelnut_cream-740x740.jpg) · 허가 미확인, 로컬 전용 |
 | Salted Caramel | [상품 페이지](https://earnesticecream.com/flavours/salted-caramel/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_salted_caramel2-740x740.jpg) · 허가 미확인, 로컬 전용 |
