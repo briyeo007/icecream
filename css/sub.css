@@ -98,7 +98,7 @@
 .detail-art { background: #F6F6F6; padding: 40px 0; }
 .detail-art img { height: 260px; width: auto; margin: 0 auto; }
 .detail-art { text-align: center; }
-.detail-art .name-tile { height: 220px; padding: 0 20px; font-size: 70px; }
+.detail-art .name-tile { height: 220px; padding: 0 20px; font-size: 60px; }
 .detail-art p { padding: 0 20px; font-size: 13px; }
 .detail-art a, .facts a, .example-note a { text-decoration: underline; text-underline-offset: 4px; }
 .detail-info h1 small { display: block; margin-top: 6px; font: 500 18px/1.4 "Noto Sans KR", sans-serif; }

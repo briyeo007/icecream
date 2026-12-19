@@ -48,6 +48,17 @@ CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 | Vegan Grasshopper Pie Sammie | [상품 페이지](https://earnesticecream.com/flavours/vegan-grasshopper-pie-sammie/) | 상품 사진 없음 (공용 배경 그림) |
 | Pumpkin Cheesecake Sammies | [상품 페이지](https://earnesticecream.com/flavours/pumpkin-cheesecake-sammies/) | 상품 사진 없음 (공용 배경 그림) |
 
+### 공개 라이선스 사진 검토 (2026-12-19)
+
+Flickr, Openverse, Wikimedia Commons에서 Earnest Ice Cream 제품 사진을 찾았지만 현재 메뉴의 상품과 일치한다고 확인되는 것이 없어 쓰지 않았습니다.
+
+| 사진 | 표시된 라이선스 | 쓰지 않은 이유 |
+| --- | --- | --- |
+| [raspberry ice cream!](https://www.flickr.com/photos/roland/9581027932) (Roland Tanglao) | CC BY 2.0 | 2013년 사진이며 비건 라즈베리인지 확인되지 않음 |
+| [milk chocolate spoon](https://www.flickr.com/photos/145252171@N02/31176382882) (icycream1) | CC BY 2.0 | 현재 메뉴의 Chocolate과 다른 맛, 올린 사람이 권리자인지 불분명 |
+| [Earnest ice cream](https://www.flickr.com/photos/crondeau/9909965413) (Christine Rondeau) | CC BY 2.0 | 맛 이름이 없음 |
+| [Pumpkin Pie Ice Cream](https://www.flickr.com/photos/dreamoo/8089256300) (dreamoo) | CC BY-SA 2.0 | 현재 메뉴에 없는 상품 |
+
 ## 사용 권한이 확인되지 않은 기존 이미지
 
 아래 이미지는 확장 작업 이전부터 메인 페이지에 있던 것으로, 저장소에 출처나 라이선스 기록이 없습니다. 일부에는 실제 Earnest Ice Cream 제품 라벨이 보입니다.

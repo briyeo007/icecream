@@ -39,6 +39,10 @@ node scripts/build.js
 
 생성된 파일을 커밋하므로 Vercel에는 빌드 설정이 필요 없습니다.
 
+## 배포와 롤백
+
+`main`에 푸시하면 Vercel이 운영 사이트에 배포합니다. 확장 이전의 한 페이지 버전은 태그 `backup-before-expansion-20261219`에 남아 있습니다. 되돌릴 때는 Vercel에서 이전 배포로 Instant Rollback을 하거나, main의 병합 커밋을 `git revert -m 1`로 되돌립니다.
+
 ## 로컬 실행
 
 VS Code Live Server로 저장소 루트를 엽니다. (http://localhost:5501)
