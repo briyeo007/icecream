@@ -37,7 +37,7 @@ node scripts/build.js
 - 메인 본문: `index.html`을 직접 수정 (빌드는 헤더와 푸터만 동기화)
 - 스타일: `css/style.css`(메인, 공통), `css/sub.css`(서브페이지)
 
-생성된 파일을 커밋하므로 Vercel에는 빌드 설정이 필요 없습니다.
+생성된 파일도 함께 커밋합니다. Vercel은 배포할 때 `node scripts/build.js --dist`를 실행해 `dist/`를 공개합니다. (`vercel.json`)
 
 ## 배포와 롤백
 
@@ -52,9 +52,57 @@ VS Code Live Server로 저장소 루트를 엽니다. (http://localhost:5501)
 [공식 Fraser St 메뉴](https://earnesticecream.com/locations/fraser-st/)(2026년 12월 17일 갱신)와 상품별 페이지를 2026년 12월 19일에 확인해 옮겼습니다. 이름, 원재료, 알레르기, 비건 여부는 공식 표기를 번역했고 설명은 직접 썼습니다. 자동으로 갱신되지 않으며 실시간 판매 여부를 보장하지 않습니다. 가격은 싣지 않습니다.
 
 - 메뉴가 바뀌면 `js/flavours.js`의 `FLAVOURS`와 `MENU` 날짜를 고친 뒤 빌드합니다.
-- 상품 사진: `node scripts/fetch-photos.js`로 공식 사진 11장을 `images/flavours/`에 내려받습니다. 메인 사진처럼 HTML에 로컬 파일로 직접 들어가지만, 허가 전 사진은 공개용 빌드와 Git에서 제외됩니다.
-- 사진 11장을 모두 넣은 화면은 `node scripts/build.js --preview`로 만든 `preview/`에서 확인합니다. (Live Server: http://localhost:5501/preview/flavours.html)
-- 허가를 받은 사진을 공개하려면 `js/flavours.js`의 `APPROVED_PHOTOS`에 상품 id를, `.gitignore`에 예외를 추가한 뒤 빌드하고 사진을 커밋합니다.
+
+## 상품 사진 관리
+
+`images/flavours/`에 **상품 파일명**으로 사진을 넣으면 목록, 상세페이지, 추천, 즐겨찾기, 취향 테스트, Events에 자동으로 들어갑니다. 코드를 고칠 필요가 없습니다. 사진이 없는 상품은 상품명이 표시됩니다.
+
+이 폴더의 사진은 모두 공개됩니다. 직접 찍었거나 사용 허가를 받은 사진만 넣고, 출처와 권한을 `CREDITS.md`에 적어 주세요.
+
+1. 사진 이름을 아래 표의 파일명으로 바꿉니다. 예: `mint-chip.jpg`
+2. `images/flavours/`에 넣습니다.
+3. `node scripts/build.js`를 실행하고 Live Server에서 확인합니다.
+4. 커밋하고 `main`에 푸시하면 운영 사이트에 반영됩니다.
+
+GitHub 웹에서 `images/flavours/`에 바로 올려도 됩니다. Vercel이 배포할 때 빌드하므로 3번 없이도 운영 사이트에 반영됩니다.
+
+- 교체: 같은 이름으로 덮어씁니다. 확장자가 바뀌면 이전 파일을 지웁니다.
+- 삭제: 파일을 지우면 다시 상품명이 표시됩니다.
+- 형식: `.webp` `.jpg` `.jpeg` `.png` (같은 상품에 여러 개면 이 순서로 하나만 사용)
+- 크기: 정사각형 740x740 이상, 500KB 이하를 권합니다. 정사각형이 아니면 가운데를 기준으로 잘립니다.
+- 이름이 틀리거나 파일이 크면 빌드할 때 `[사진]` 안내가 나옵니다.
+
+| 상품 | 파일명 (확장자 제외) |
+| --- | --- |
+| 위스키 헤이즐넛 | `whiskey-hazelnut` |
+| 솔티드 카라멜 | `salted-caramel` |
+| 쿠키&크림 | `cookies-cream` |
+| 딸기 | `strawberry-balsamic` |
+| 타히티안 바닐라 | `tahitian-vanilla` |
+| 초콜릿 | `chocolate` |
+| 말차 | `matcha-green-tea` |
+| 런던 포그 | `london-fog` |
+| 민트칩 | `mint-chip` |
+| 럼&에그노그 | `rum-egg-nog` |
+| 진저브레드 쿠키 | `gingerbread` |
+| 페레로 로쉐 | `ferrero-rocher` |
+| 비건 쿠키&크림 | `vegan-cookies-cream` |
+| 비건 라즈베리 | `vegan-raspberry` |
+| 비건 애프터 에이트 | `vegan-after-eight` |
+| 비건 오트노그 라테 | `vegan-oat-nog-latte` |
+| 클래식 새미 | `classic-sammie` |
+| 비건 그래스호퍼 파이 새미 | `vegan-grasshopper-pie-sammie` |
+| 펌프킨 치즈케이크 새미 | `pumpkin-cheesecake-sammies` |
+
+### 사용 허가 전 사진
+
+`images/flavours/_local/`의 사진은 Git과 배포에서 제외되고 내 컴퓨터의 미리보기에만 나옵니다. 공식 사진 11장은 `node scripts/fetch-photos.js`로 이 폴더에 내려받습니다.
+
+```
+node scripts/build.js --preview
+```
+
+`preview/`에 만들어진 사본을 http://localhost:5501/preview/flavours.html 에서 확인합니다. 허가를 받은 사진은 `_local`에서 `images/flavours/`로 옮기면 공개됩니다.
 
 ## 예시 정보
 
