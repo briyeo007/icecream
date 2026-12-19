@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Earnest Ice Cream</title>
+  <meta name="description" content="이 포트폴리오를 만든 웹 퍼블리셔 겸 프론트엔드 개발자 Brian Ungjun Yeo에게 협업을 문의하세요.">
+  <link rel="canonical" href="https://ungjunicecream.com/contact.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Earnest Ice Cream — Portfolio Project">
+  <meta property="og:title" content="Contact">
+  <meta property="og:description" content="이 포트폴리오를 만든 웹 퍼블리셔 겸 프론트엔드 개발자 Brian Ungjun Yeo에게 협업을 문의하세요.">
+  <meta property="og:url" content="https://ungjunicecream.com/contact.html">
+  <meta property="og:image" content="https://ungjunicecream.com/images/og.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#32373C">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Just+Another+Hand&amp;family=Noto+Sans+KR:wght@100..900&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/sub.css">
+  <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
+  <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js" integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous"></script>
+  <script defer src="js/flavours.js"></script>
+  <script defer src="js/main.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="sub" data-base="">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header>
+    <div class="header">
+      <div class="site-logo">
+        <a href="./">
+          <img src="images/EARNEST%20ICE%20CREAM.png" alt="Earnest Ice Cream 홈" width="128" height="70">
+        </a>
+      </div>
+
+      <!-- 햄버거 버튼 -->
+      <button type="button" class="menu-toggle" aria-label="메뉴 열기/닫기" aria-expanded="false" aria-controls="site-menu">
+        <span>메뉴버튼</span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <div class="menu-container" id="site-menu">
+        <nav aria-label="주 메뉴">
+          <ul>
+            <li><a href="flavours.html">Our Flavours</a></li>
+            <li><a href="community.html">Community</a></li>
+            <li><a href="events.html">Events</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="menu-more"><a href="commitment.html">Our Commitment</a></li>
+            <li class="menu-more"><a href="locations.html">Locations</a></li>
+            <li class="menu-more"><a href="favourites.html">Favourites</a></li>
+            <li class="menu-more"><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+<section class="page-hero compact">
+      <div class="wrap">
+        <div class="page-hero-text">
+          <p class="eyebrow" data-aos="fade-right">제작자 소개 및 협업 문의</p>
+          <h1 data-aos="fade-left" data-aos-delay="150">Contact</h1>
+          <p class="lead" data-aos="fade-up" data-aos-delay="300">이곳은 브랜드 고객센터가 아닌 제작자의 페이지입니다. 프로젝트에 대한 의견이나 함께 만들고 싶은 일이 있다면 편하게 이야기해 주세요.</p>
+        </div>
+        
+      </div>
+    </section>
+    <section class="section">
+      <div class="wrap contact-grid">
+        <div data-aos="fade-right">
+          <p class="eyebrow">Web Publisher &amp; Front-End Developer</p>
+          <h2>Brian Ungjun Yeo</h2>
+          <dl class="profile">
+            <div><dt>Website</dt><dd><a href="https://www.brianungjun.com/" target="_blank" rel="noopener noreferrer" title="새창">www.brianungjun.com</a></dd></div>
+            <div><dt>GitHub</dt><dd><a href="https://github.com/briyeo007" target="_blank" rel="noopener noreferrer" title="새창">github.com/briyeo007</a></dd></div>
+          </dl>
+          <p class="disclaimer">Designed &amp; Developed by Brian Ungjun Yeo.<br>This is an independent, non-commercial portfolio project and is not affiliated with Earnest Ice Cream.</p>
+        </div>
+        <form class="inquiry-form" data-aos="fade-left">
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name" autocomplete="name" required maxlength="60">
+          <label for="topic">문의 종류</label>
+          <select id="topic" name="topic">
+            <option>협업 제안</option>
+            <option>프로젝트 의견</option>
+            <option>기타 문의</option>
+          </select>
+          <label for="message">내용</label>
+          <textarea id="message" name="message" rows="7" required maxlength="1500"></textarea>
+          <button type="submit" class="btn">내용 복사</button>
+          <p class="form-note" role="status">작성한 내용을 복사한 뒤 제작자의 웹사이트나 GitHub에서 전해 주세요. 입력한 내용은 이 사이트로 전송되거나 저장되지 않습니다.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="logo"></span>
+      <p class="address"><span>제작</span> Designed &amp; Developed by Brian Ungjun Yeo.</p>
+      <p class="notice"><span class="time">안내</span> This is an independent, non-commercial portfolio project and is not affiliated with Earnest Ice Cream.</p>
+
+      <ul class="footer-links">
+        <li><a href="commitment.html">Our Commitment</a></li>
+        <li><a href="locations.html">Locations</a></li>
+        <li><a href="favourites.html">Favourites</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+
+      <div class="social">
+        <a href="https://www.instagram.com/earnesticecream/" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 인스타그램</a>
+        <a href="https://www.facebook.com/EarnestIceCream" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 페이스북</a>
+        <a href="https://www.tiktok.com/@earnesticecream" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 틱톡</a>
+      </div>
+
+      <p>Earnest Ice Cream © 2025</p>
+    </div>
+  </footer>
+</body>
+</html>
