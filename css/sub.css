@@ -30,9 +30,6 @@
 .page-hero .lead { max-width: 484px; }
 .hero-photo { margin-top: 40px; }
 .hero-photo img { width: 100%; height: 240px; object-fit: cover; }
-.hero-scoops { display: flex; justify-content: center; margin-top: 40px; }
-.hero-scoops img { width: 38%; height: auto; margin: 0 -3%; }
-.hero-scoops img:nth-child(2) { transform: translateY(-18px); z-index: 1; }
 .map { margin-top: 40px; }
 .map svg { width: 100%; height: auto; }
 .pins path { fill: #32373C; }
@@ -63,7 +60,9 @@
 .flavour-card > a { display: block; height: 100%; padding: 40px 14px 26px; }
 .flavour-card .thumb { display: block; }
 .flavour-card .thumb img { width: auto; height: 127px; margin: 0 auto; transition: transform .4s cubic-bezier(.25, 1, .5, 1); }
-.flavour-card > a:hover img { transform: translateY(-8px) rotate(-3deg); }
+/* 허가받은 사진이 없을 때 사진 자리에 놓는 손글씨체 상품명 */
+.name-tile { display: grid; place-items: center; height: 127px; font: 400 34px/1 "Just Another Hand", cursive; color: #6B4F4F; word-break: normal; transition: transform .4s cubic-bezier(.25, 1, .5, 1); }
+.flavour-card > a:hover img, .flavour-card > a:hover .name-tile { transform: translateY(-8px) rotate(-3deg); }
 .card-meta { display: block; margin-top: 18px; font-size: 13px; color: #6B4F4F; }
 .flavour-card h2, .flavour-card h3, .flavour-card h4 { margin: 4px 0 8px; font-size: 16px; font-weight: 500; line-height: 22px; }
 .sub button.fav-btn:not(.menu-toggle) {
@@ -98,13 +97,14 @@
 .detail-grid { margin-top: 24px; display: grid; gap: 36px; }
 .detail-art { background: #F6F6F6; padding: 40px 0; }
 .detail-art img { height: 260px; width: auto; margin: 0 auto; }
+.detail-art { text-align: center; }
+.detail-art .name-tile { height: 220px; padding: 0 20px; font-size: 70px; }
+.detail-art p { padding: 0 20px; font-size: 13px; }
+.detail-art a, .facts a, .example-note a { text-decoration: underline; text-underline-offset: 4px; }
 .detail-info h1 small { display: block; margin-top: 6px; font: 500 18px/1.4 "Noto Sans KR", sans-serif; }
 .sub .detail-info strong { margin: 18px 0 10px; }
 .taste { margin: 30px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 30px; }
-.taste div { display: flex; justify-content: space-between; align-items: center; }
-.dots { display: flex; gap: 5px; }
-.dots i { width: 11px; height: 11px; border-radius: 50%; background: #000; opacity: .12; }
-.dots .on { background: #6B4F4F; opacity: 1; }
+.taste dt { color: #6B4F4F; font-size: 13px; }
 .facts div, .profile div { display: flex; gap: 16px; padding: 14px 0; border-top: 1px solid #ddd; }
 .facts dt, .profile dt { flex: 0 0 90px; font-weight: 500; }
 .sub .fav-text[aria-pressed="true"] { background: #6B4F4F; }
@@ -145,7 +145,8 @@
 .trio { display: flex; justify-content: center; margin-top: 24px; }
 .trio li { flex: 1; font-size: 13px; }
 .trio img { width: auto; height: 100px; margin: 0 auto 10px; }
-.trio a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.trio .name-tile { height: 100px; margin-bottom: 10px; font-size: 28px; }
+.trio a:hover span:last-child { text-decoration: underline; text-underline-offset: 4px; }
 
 /* About, Locations, Contact, 404 */
 .letter { max-width: 720px; }
@@ -184,7 +185,7 @@
   .page-hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
   .page-hero.compact .wrap { display: block; }
   .page-hero.compact .lead { max-width: 640px; }
-  .hero-photo, .hero-scoops, .map { margin-top: 0; }
+  .hero-photo, .map { margin-top: 0; }
   .hero-photo img { height: 360px; }
 
   .finder { grid-template-columns: 1fr 160px; }
@@ -193,7 +194,8 @@
   .sub button.chip:not(.menu-toggle) { font-size: 18px; line-height: 50px; padding: 0 26px; }
   .flavour-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
   .flavour-card > a { padding: 46px 22px 34px; }
-  .flavour-card .thumb img { height: 168px; }
+  .flavour-card .thumb img, .flavour-card .name-tile { height: 168px; }
+  .flavour-card .name-tile { font-size: 46px; }
   .flavour-card h2, .flavour-card h3, .flavour-card h4 { font-size: 22px; line-height: 1.3; }
   .flavour-card p { font-size: 16px; }
   .card-meta { font-size: 15px; }
@@ -207,10 +209,10 @@
   .detail { padding: 50px 0 130px; }
   .detail-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; }
   .detail-art { display: grid; place-items: center; align-self: start; padding: 70px 0; }
-  .detail-art img { height: 330px; }
+  .detail-art img, .detail-art .name-tile { height: 330px; }
+  .detail-art .name-tile { font-size: 90px; }
   .detail-info h1 small { font-size: 22px; }
   .facts dt { flex-basis: 120px; }
-  .dots i { width: 13px; height: 13px; }
   .taste { grid-template-columns: 1fr; }
   .pager { font-size: 20px; }
   .pager span { font-size: 16px; }
@@ -252,7 +254,7 @@
   .sub button.chip:not(.menu-toggle) { line-height: 65px; }
   .detail-grid { gap: 78px; }
   .detail-art { padding: 110px 0; }
-  .detail-art img { height: 440px; }
+  .detail-art img, .detail-art .name-tile { height: 440px; }
   .taste { grid-template-columns: 1fr 1fr; }
   .road { grid-template-columns: repeat(4, 1fr); }
   .road li { padding: 80px 0 0; }

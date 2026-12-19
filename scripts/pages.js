@@ -15,27 +15,29 @@ const heading = (eyebrow, title, extra = "") => `<div class="section-head${extra
           <h2>${title}</h2>
         </div>`;
 const photo = (name, alt, w = 1024, h = 683) => `<img src="images/photos/${name}.webp" alt="${alt}" width="${w}" height="${h}" loading="lazy">`;
-const scoop = (id, base = "") => `<img src="${base}images/flavours/${id}.svg" alt="" width="200" height="220">`;
 
 const QUIZ = [
-  ["first", "지금 가장 끌리는 첫 느낌은?", ["달콤하게", "상큼하게", "고소하게"]],
-  ["texture", "입안에서는 어떤 식감이 좋나요?", ["매끈하게", "조금 씹히게", "바삭하게"]],
-  ["finish", "마지막 한 입의 여운은?", ["가볍게", "적당하게", "묵직하게"]],
+  ["first", "지금 가장 끌리는 맛은?", ["초콜릿과 쿠키", "과일이나 민트", "차, 향신료, 캐러멜"]],
+  ["texture", "입안에서는 어떤 식감이 좋나요?", ["매끈하게", "씹히는 재미", "상관없어요"]],
+  ["kind", "어떻게 즐기고 싶나요?", ["아이스크림", "샌드위치", "상관없어요"]],
   ["milk", "우유가 들어가도 괜찮나요?", ["괜찮아요", "비건으로 주세요"]],
 ];
 
-exports.main = ({ FLAVOURS, CATEGORIES, card, byId }) => {
-  const trio = (ids) => `<ul class="trio">${ids.map((id) => `<li><a href="flavours/${id}.html">${scoop(id)}<span>${byId(id).ko.replace("&", "&amp;")}</span></a></li>`).join("")}</ul>`;
+// 공식 정보를 옮긴 날짜와 한계를 알리는 문구
+const stockNote = (MENU) => `<a href="${MENU.url}" target="_blank" rel="noopener noreferrer" title="새창">공식 Fraser St 메뉴</a>(${MENU.updated} 갱신)를 ${MENU.checked}에 확인해 정리했습니다. 메뉴는 수시로 바뀌므로 실시간 판매 여부를 보장하지 않습니다.`;
+
+exports.main = ({ MENU, FLAVOURS, CATEGORIES, card, byId, picture }) => {
+  const trio = (ids) => `<ul class="trio">${ids.map((id) => `<li><a href="flavours/${id}.html">${picture(byId(id), "")}<span>${byId(id).ko.replace("&", "&amp;")}</span></a></li>`).join("")}</ul>`;
 
   return [
     {
       file: "flavours.html",
       title: "Our Flavours",
-      desc: "클래식, 시즌, 비건까지 24가지 아이스크림 예시 상품을 검색하고 취향 테스트로 나에게 맞는 맛을 찾아보세요.",
+      desc: "Earnest Ice Cream Fraser St 메뉴의 아이스크림과 샌드위치 ${FLAVOURS.length}종을 원재료로 검색하고 취향 테스트로 골라 보세요. 비공식 포트폴리오입니다.",
       body: hero({
-        eyebrow: "오늘은 어떤 맛을 고를까요", title: "Our Flavours",
-        lead: "늘 곁에 있는 클래식, 계절이 데려온 한정 맛, 우유 없이도 진한 비건까지. 스물네 가지 스쿱을 한자리에 모았습니다.",
-        visual: `<div class="hero-scoops" data-aos="fade-left" data-aos-delay="300">${["blueberry-corn", "strawberry-milk", "matcha-oat"].map((x) => scoop(x)).join("")}</div>`,
+        eyebrow: "오늘은 어떤 맛을 고를까요", title: "Our Flavours", cls: "with-photo",
+        lead: "밴쿠버 Fraser St 매장의 메뉴판을 한글로 옮겼습니다. 익숙한 맛부터 연말의 맛, 비건과 샌드위치까지 원재료와 함께 살펴보세요.",
+        visual: `<div class="hero-photo" data-aos="fade-left" data-aos-delay="300">${photo("cone-in-hand", "햇살 아래 손에 든 와플콘 아이스크림").replace(' loading="lazy"', "")}</div>`,
       }) + `
     <section class="band" id="list" aria-label="아이스크림 목록">
       <div class="wrap">
@@ -46,14 +48,12 @@ exports.main = ({ FLAVOURS, CATEGORIES, card, byId }) => {
 ${Object.entries(CATEGORIES).map(([k, v]) => `            <button type="button" class="chip" data-cat="${k}" aria-pressed="false">${v}</button>`).join("\n")}
           </div>
           <select id="sort" name="sort" aria-label="정렬">
-            <option value="">추천순</option>
+            <option value="">메뉴순</option>
             <option value="name">이름순</option>
-            <option value="sweet">달콤한 순</option>
-            <option value="tart">상큼한 순</option>
-            <option value="rich">진한 순</option>
+            <option value="en">영문순</option>
           </select>
         </form>
-        <p class="result-count" role="status">${FLAVOURS.length}가지 맛</p>
+        <p class="result-count" role="status">${FLAVOURS.length}가지 상품</p>
         <ul class="flavour-grid" id="grid">
 ${FLAVOURS.map((x) => card(x, "", "h2")).join("\n")}
         </ul>
@@ -61,7 +61,7 @@ ${FLAVOURS.map((x) => card(x, "", "h2")).join("\n")}
           <p>찾으시는 맛이 아직 없습니다. 다른 재료로 검색해 보세요.</p>
           <button type="button" class="btn" id="reset">전체 보기</button>
         </div>
-        <p class="example-note">포트폴리오를 위해 구성한 예시 상품이며, 실제 Earnest Ice Cream의 판매 상품이나 성분 정보가 아닙니다.</p>
+        <p class="example-note">${stockNote(MENU)} 상품 사진은 사용 허가가 확인되지 않아 이름으로 대신했습니다. 이 사이트는 Earnest Ice Cream과 관계없는 비공식 포트폴리오입니다.</p>
       </div>
     </section>
 
@@ -110,8 +110,8 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
           <p class="eyebrow">함께 만드는 맛</p>
           <h2>Neighbour's Batch</h2>
           <strong>이웃의 추억을 한 가지 맛으로 옮기는 프로젝트를 상상했습니다.</strong>
-          <p>"할머니 댁 마당의 무화과", "첫 소풍날의 오렌지"처럼 짧은 이야기를 모으고, 그중 하나를 골라 작은 배치의 아이스크림으로 만듭니다. 이름표에는 만든 사람 대신 이야기를 들려준 이웃의 문장을 적습니다.</p>
-          <a href="flavours/honey-fig.html" class="btn">무화과 허니</a>
+          <p>"할머니 댁 마당의 딸기", "첫 소풍날의 오렌지"처럼 짧은 이야기를 모으고, 그중 하나를 골라 작은 배치의 아이스크림으로 만듭니다. 이름표에는 만든 사람 대신 이야기를 들려준 이웃의 문장을 적습니다.</p>
+          <a href="flavours/strawberry-balsamic.html" class="btn">딸기</a>
         </div>
       </div>
     </section>
@@ -190,10 +190,10 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
       <div class="wrap">
         ${heading("계절마다 하나씩", "A Year of Scoops")}
         <ol class="seasons">
-          <li data-aos="fade-up"><span class="season">봄</span><div><h3>첫 스쿱의 날</h3><p>겨우내 쉬었던 콘을 다시 꺼내는 날. 벚꽃 아래에서 새 시즌의 맛을 가장 먼저 만납니다.</p></div><a href="flavours/cherry-blossom.html">벚꽃 체리</a></li>
-          <li data-aos="fade-up"><span class="season">여름</span><div><h3>한밤의 소르베 상영회</h3><p>해가 진 뒤 골목 벽에 영화를 비춥니다. 장면이 바뀔 때마다 어울리는 소르베가 한 스푼씩 나옵니다.</p></div><a href="flavours/raspberry-sorbet.html">라즈베리 소르베</a></li>
-          <li data-aos="fade-up"><span class="season">가을</span><div><h3>수확의 테이블</h3><p>단호박과 무화과를 놓고 긴 식탁에 둘러앉습니다. 식사의 마지막은 모두가 함께 고른 한 가지 맛입니다.</p></div><a href="flavours/sweet-pumpkin.html">단호박 스파이스</a></li>
-          <li data-aos="fade-up"><span class="season">겨울</span><div><h3>눈 오는 날의 아이스크림</h3><p>첫눈이 내리면 열리는 예고 없는 이벤트. 뜨거운 초콜릿 위에 차가운 한 스쿱을 올립니다.</p></div><a href="flavours/candy-cane.html">캔디 케인</a></li>
+          <li data-aos="fade-up"><span class="season">봄</span><div><h3>첫 스쿱의 날</h3><p>겨우내 쉬었던 콘을 다시 꺼내는 날. 벚꽃 아래에서 분홍빛 딸기 한 스쿱으로 시작합니다.</p></div><a href="flavours/strawberry-balsamic.html">딸기</a></li>
+          <li data-aos="fade-up"><span class="season">여름</span><div><h3>한밤의 골목 상영회</h3><p>해가 진 뒤 골목 벽에 영화를 비춥니다. 장면이 바뀔 때마다 어울리는 아이스크림이 한 스푼씩 나옵니다.</p></div><a href="flavours/vegan-raspberry.html">비건 라즈베리</a></li>
+          <li data-aos="fade-up"><span class="season">가을</span><div><h3>수확의 테이블</h3><p>잘 익은 호박을 놓고 긴 식탁에 둘러앉습니다. 식사의 마지막은 모두가 함께 고른 한 가지 맛입니다.</p></div><a href="flavours/pumpkin-cheesecake-sammies.html">펌프킨 치즈케이크 새미</a></li>
+          <li data-aos="fade-up"><span class="season">겨울</span><div><h3>눈 오는 날의 아이스크림</h3><p>첫눈이 내리면 열리는 예고 없는 이벤트. 뜨거운 초콜릿 위에 차가운 한 스쿱을 올립니다.</p></div><a href="flavours/gingerbread.html">진저브레드 쿠키</a></li>
         </ol>
       </div>
     </section>
@@ -202,9 +202,9 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
       <div class="wrap">
         ${heading("자리마다 어울리는 세 가지 맛", "Catering Trios")}
         <div class="caterings">
-          <article data-aos="flip-left"><h3>생일파티</h3><p>아이도 어른도 이름을 아는 맛으로, 색은 최대한 즐겁게.</p>${trio(["strawberry-milk", "cookies-and-cream", "orange-creamsicle"])}</article>
-          <article data-aos="flip-left" data-aos-delay="150"><h3>웨딩</h3><p>은은한 색과 향. 사진 속에서도 조용히 예쁜 조합입니다.</p>${trio(["cherry-blossom", "vanilla-bean", "cardamom-pear"])}</article>
-          <article data-aos="flip-left" data-aos-delay="300"><h3>기업 행사</h3><p>오후의 집중력을 깨우는 커피와 산뜻한 마무리.</p>${trio(["roasted-coffee", "lemon-ginger", "toasted-hazelnut"])}</article>
+          <article data-aos="flip-left"><h3>생일파티</h3><p>아이도 어른도 이름을 아는 맛으로, 색은 최대한 즐겁게.</p>${trio(["strawberry-balsamic", "cookies-cream", "classic-sammie"])}</article>
+          <article data-aos="flip-left" data-aos-delay="150"><h3>웨딩</h3><p>은은한 색과 향. 사진 속에서도 조용히 예쁜 조합입니다.</p>${trio(["tahitian-vanilla", "london-fog", "vegan-raspberry"])}</article>
+          <article data-aos="flip-left" data-aos-delay="300"><h3>기업 행사</h3><p>오후에 어울리는 차와 초콜릿, 그리고 짭짤한 마무리.</p>${trio(["matcha-green-tea", "chocolate", "salted-caramel"])}</article>
         </div>
         <p class="example-note">모든 이벤트와 케이터링은 가상의 콘셉트입니다. 실제 예약이나 주문은 받지 않습니다.</p>
       </div>
@@ -234,8 +234,8 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
         <dl class="ledger">
           <div data-aos="fade-up"><dt>무엇을 만들었나요</dt><dd>Earnest Ice Cream을 소재로 한 비상업 포트폴리오입니다. 한 페이지였던 사이트를 검색, 즐겨찾기, 취향 테스트가 있는 여러 페이지로 확장했습니다.</dd></div>
           <div data-aos="fade-up"><dt>어떻게 만들었나요</dt><dd>HTML, CSS, JavaScript만으로 만들었습니다. 프레임워크 없이 360px 휴대폰부터 넓은 데스크톱까지 하나의 코드로 대응합니다.</dd></div>
-          <div data-aos="fade-up"><dt>그림은 누가 그렸나요</dt><dd>스물네 가지 스쿱은 맛의 색과 재료를 데이터로 적고 코드로 그려 낸 오리지널 일러스트입니다.</dd></div>
-          <div data-aos="fade-up"><dt>무엇이 진짜인가요</dt><dd>브랜드 이름은 실제이지만 상품, 이벤트, 매장, 활동 내용은 모두 예시입니다. 실제 정보는 공식 웹사이트에서 확인해 주세요.</dd></div>
+          <div data-aos="fade-up"><dt>상품 정보는 어디서 왔나요</dt><dd>공식 Fraser St 메뉴와 상품별 페이지에서 이름, 원재료, 알레르기 정보를 확인하고 설명 문장은 직접 썼습니다. 사진은 사용 허가가 확인되지 않아 싣지 않았습니다.</dd></div>
+          <div data-aos="fade-up"><dt>무엇이 진짜인가요</dt><dd>브랜드 이름과 상품 정보는 공식 자료를 따랐지만 이벤트, 매장, 활동 내용은 모두 예시입니다. 지금 판매하는 상품은 공식 웹사이트에서 확인해 주세요.</dd></div>
         </dl>
         <div class="center"><a href="contact.html" class="btn">제작자 소개</a></div>
       </div>
@@ -269,17 +269,17 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
         <article id="corner" data-aos="fade-up">
           <p class="eyebrow">골목점</p><h2>1. The Corner</h2>
           <p>문을 열면 바로 카운터가 나오는 가장 작은 가게. 앉을 자리는 창가의 긴 벤치 하나뿐이라 처음 만난 사람과도 나란히 앉게 됩니다.</p>
-          <a href="flavours/vanilla-bean.html" class="text-link">어울리는 맛, 바닐라빈</a>
+          <a href="flavours/tahitian-vanilla.html" class="text-link">어울리는 맛, 타히티안 바닐라</a>
         </article>
         <article id="market" data-aos="fade-up" data-aos-delay="100">
           <p class="eyebrow">시장점</p><h2>2. The Market</h2>
           <p>과일 가게와 빵집 사이의 노점. 아침에 들어온 과일에 따라 칠판의 메뉴가 바뀌고, 다 팔리면 일찍 문을 닫습니다.</p>
-          <a href="flavours/peach-crumble.html" class="text-link">어울리는 맛, 복숭아 크럼블</a>
+          <a href="flavours/strawberry-balsamic.html" class="text-link">어울리는 맛, 딸기</a>
         </article>
         <article id="park" data-aos="fade-up" data-aos-delay="200">
           <p class="eyebrow">공원점</p><h2>3. The Park</h2>
           <p>나무 그늘 아래 세워 둔 작은 수레. 반려견을 위한 물그릇과 빌려 가는 돗자리가 아이스크림보다 먼저 준비되어 있습니다.</p>
-          <a href="flavours/coconut-mango.html" class="text-link">어울리는 맛, 코코넛 망고</a>
+          <a href="flavours/vegan-raspberry.html" class="text-link">어울리는 맛, 비건 라즈베리</a>
         </article>
       </div>
     </section>
@@ -367,33 +367,33 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
   ];
 };
 
-exports.detail = ({ FLAVOURS, CATEGORIES, TASTES, related, card, esc }, x, i) => {
-  const b = "../", n = FLAVOURS.length, prev = FLAVOURS[(i + n - 1) % n], next = FLAVOURS[(i + 1) % n];
+exports.detail = ({ MENU, FLAVOURS, CATEGORIES, label, familyText, related, picture, card, esc }, x, i) => {
+  const b = "../", cat = x.vegan ? "vegan" : x.kind, n = FLAVOURS.length, prev = FLAVOURS[(i + n - 1) % n], next = FLAVOURS[(i + 1) % n];
   return {
     file: `flavours/${x.id}.html`, base: b, current: "flavours.html",
     title: `${x.ko} ${x.en}`,
-    desc: `${x.desc} 맛 프로필과 재료, 어울리는 조합을 확인해 보세요. (포트폴리오 예시 상품)`,
+    desc: `${x.desc} 원재료와 알레르기 정보를 확인해 보세요. (비공식 포트폴리오)`,
     body: `
     <article class="detail">
       <div class="wrap">
-        <nav class="crumbs" aria-label="현재 위치"><a href="${b}flavours.html">Our Flavours</a><span aria-hidden="true">/</span><a href="${b}flavours.html?cat=${x.cat}">${CATEGORIES[x.cat]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(x.ko)}</span></nav>
+        <nav class="crumbs" aria-label="현재 위치"><a href="${b}flavours.html">Our Flavours</a><span aria-hidden="true">/</span><a href="${b}flavours.html?cat=${cat}">${CATEGORIES[cat]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(x.ko)}</span></nav>
         <div class="detail-grid">
-          <div class="detail-art" data-aos="zoom-in"><img src="${b}images/flavours/${x.id}.svg" alt="${esc(x.ko)} 아이스크림 일러스트" width="400" height="440"></div>
+          <div class="detail-art" data-aos="zoom-in">${picture(x, b, true)}${x.photo ? "" : `<p>상품 사진은 <a href="${x.source}" target="_blank" rel="noopener noreferrer" title="새창">공식 페이지</a>에서 확인해 주세요.</p>`}</div>
           <div class="detail-info">
-            <p class="eyebrow">${CATEGORIES[x.cat]}${x.season ? " · " + x.season + " 한정" : ""}</p>
+            <p class="eyebrow">${label(x)}</p>
             <h1><span lang="en">${esc(x.en)}</span><small>${esc(x.ko)}</small></h1>
             <strong>${x.desc}</strong>
             <p>${x.story}</p>
             <dl class="taste">
-${Object.entries(TASTES).map(([k, label]) => `              <div><dt>${label}</dt><dd><span class="visually-hidden">5점 중 ${x.taste[k]}점</span><span class="dots" aria-hidden="true">${[1, 2, 3, 4, 5].map((v) => `<i${v <= x.taste[k] ? ' class="on"' : ""}></i>`).join("")}</span></dd></div>`).join("\n")}
+${[["종류", CATEGORIES[x.kind]], ["비건", x.vegan ? "예" : "아니요"], ["맛 계열", familyText(x)], ["씹히는 재료", x.bits || "표기 없음"]].map(([k, v]) => `              <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
             </dl>
             <dl class="facts">
-              <div><dt>재료</dt><dd>${x.ingredients.join(", ")}</dd></div>
-              <div><dt>알레르기</dt><dd>${x.allergens.length ? x.allergens.join(", ") : "해당 재료 없음"}</dd></div>
-              <div><dt>어울리는 조합</dt><dd>${x.pair}</dd></div>
+              <div><dt>원재료</dt><dd>${x.ingredients.replace(/\*/g, "&#8288;*&#8288;").replace(/\n/g, "<br>")}</dd></div>
+              <div><dt>알레르기</dt><dd>${x.allergens.join(", ")}</dd></div>
+              <div><dt>출처</dt><dd><a href="${x.source}" target="_blank" rel="noopener noreferrer" title="새창">Earnest Ice Cream 공식 상품 페이지</a></dd></div>
             </dl>
             <div class="actions"><button type="button" class="btn fav-text" data-fav="${x.id}" aria-pressed="false">즐겨찾기</button><a href="${b}flavours.html" class="btn">목록 보기</a></div>
-            <p class="example-note">포트폴리오 예시 상품입니다. 재료와 알레르기 정보는 실제 제품과 관계가 없습니다.</p>
+            <p class="example-note">${stockNote(MENU)} 원재료와 알레르기는 공식 표기를 번역한 것이며, 모든 제품은 견과류와 글루텐을 다루는 같은 주방에서 만듭니다. 알레르기가 있다면 구매 전에 반드시 매장이나 공식 페이지에서 확인하세요.</p>
           </div>
         </div>
       </div>

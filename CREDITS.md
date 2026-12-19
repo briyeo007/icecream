@@ -2,7 +2,7 @@
 
 ## 직접 제작
 
-- `images/flavours/*.svg` (24종), `images/melted.svg`, `images/favicon.svg`, `images/og.png`, Locations 지도: 이 프로젝트를 위해 코드로 그린 오리지널 일러스트 (`scripts/art.js`, `scripts/pages.js`)
+- `images/melted.svg`, `images/favicon.svg`, Locations 지도: 이 프로젝트를 위해 코드로 그린 오리지널 일러스트 (`scripts/art.js`, `scripts/pages.js`)
 
 ## 무료 라이선스 사진
 
@@ -16,7 +16,37 @@
 | `images/photos/community-garden.webp` | [rawpixel](https://www.rawpixel.com/image/9657946/greenville-community-garden-usa) | 표기 없음 | CC0 1.0 |
 | `images/photos/cone-handover.webp` | [rawpixel](https://www.rawpixel.com/image/5919328/image-public-domain-people-summer) | 표기 없음 | CC0 1.0 |
 
+`images/og.png`는 `cone-in-hand` 사진과 글자를 조합해 만들었습니다.
+
 CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+## 공식 상품 정보와 사진
+
+상품 정보 출처: [Fraser St 메뉴](https://earnesticecream.com/locations/fraser-st/) (2026년 12월 17일 갱신, 2026년 12월 19일 확인), [FAQ](https://earnesticecream.com/faqs/) (공용 주방 안내)
+
+공식 사이트에서 사진의 재사용을 허락하는 문구를 찾지 못했습니다. 그래서 아래 사진은 저장소에 넣거나 불러오지 않고 링크만 남깁니다. 일부는 파일명에 촬영자로 보이는 이름(NMouellic)이 있어 회사와 촬영자 모두에게 확인이 필요할 수 있습니다.
+
+| 상품 | 정보 출처 | 공식 사진 |
+| --- | --- | --- |
+| Whiskey Hazelnut | [상품 페이지](https://earnesticecream.com/flavours/whiskey-hazelnut/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_whiskey_hazelnut_cream-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Salted Caramel | [상품 페이지](https://earnesticecream.com/flavours/salted-caramel/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_salted_caramel2-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Cookies + Cream | [상품 페이지](https://earnesticecream.com/flavours/cookies-cream/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_cookies_and_cream-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Strawberry | [상품 페이지](https://earnesticecream.com/flavours/strawberry-balsamic/) | 상품 사진 없음 (공용 배경 그림) |
+| Tahitian Vanilla | [상품 페이지](https://earnesticecream.com/flavours/tahitian-vanilla/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_tahitian_vanilla-1-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Chocolate | [상품 페이지](https://earnesticecream.com/flavours/chocolate/) | 상품 사진 없음 (공용 배경 그림) |
+| Matcha Green Tea | [상품 페이지](https://earnesticecream.com/flavours/matcha-green-tea/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_matcha_green_tea-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| London Fog | [상품 페이지](https://earnesticecream.com/flavours/london-fog/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_london_fog-1-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Mint Chip | [상품 페이지](https://earnesticecream.com/flavours/mint-chip/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_mint_chip-1-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Rum + Egg Nog | [상품 페이지](https://earnesticecream.com/flavours/rum-egg-nog/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_rum_eggnog2-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Gingerbread Cookie | [상품 페이지](https://earnesticecream.com/flavours/gingerbread/) | 상품 사진 없음 (공용 배경 그림) |
+| Ferrero Rocher | [상품 페이지](https://earnesticecream.com/flavours/ferrero-rocher/) | [사진](https://earnesticecream.com/wp-content/uploads/2023/11/20231128_EIC_NMouellic_50166-Edit-2-1-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Vegan Cookies + Cream | [상품 페이지](https://earnesticecream.com/flavours/vegan-cookies-cream/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/09/EIC_vegan_cookie_cream-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Vegan Raspberry | [상품 페이지](https://earnesticecream.com/flavours/vegan-raspberry/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/07/20210604_EIC_NMouellic_5712-1-1-740x740.jpg) · 허가 미확인, 사용 안 함 |
+| Vegan After Eight | [상품 페이지](https://earnesticecream.com/flavours/vegan-after-eight/) | 상품 사진 없음 (공용 배경 그림) |
+| Vegan Oat Nog Latte | [상품 페이지](https://earnesticecream.com/flavours/vegan-oat-nog-latte/) | 상품 사진 없음 (공용 배경 그림) |
+| Classic Sammie | [상품 페이지](https://earnesticecream.com/flavours/classic-sammie/) | 상품 사진 없음 (공용 배경 그림) |
+| Vegan Grasshopper Pie Sammie | [상품 페이지](https://earnesticecream.com/flavours/vegan-grasshopper-pie-sammie/) | 상품 사진 없음 (공용 배경 그림) |
+| Pumpkin Cheesecake Sammies | [상품 페이지](https://earnesticecream.com/flavours/pumpkin-cheesecake-sammies/) | 상품 사진 없음 (공용 배경 그림) |
 
 ## 사용 권한이 확인되지 않은 기존 이미지
 
@@ -37,4 +67,4 @@ CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 ## 자료
 
 - 음식물 폐기 통계: [UNEP Food Waste Index Report 2024](https://www.unep.org/en/news-and-stories/press-release/world-squanders-over-1-billion-meals-day-un-report)
-- 그 밖의 상품, 이벤트, 매장, 활동 설명은 포트폴리오를 위해 직접 작성한 가상의 콘텐츠입니다.
+- 그 밖의 이벤트, 매장, 활동 설명은 포트폴리오를 위해 직접 작성한 가상의 콘텐츠입니다.

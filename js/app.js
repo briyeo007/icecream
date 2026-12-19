@@ -1,6 +1,6 @@
 // 서브페이지 기능: 즐겨찾기, 검색/필터/정렬, 취향 테스트, 문의 내용 복사
 document.addEventListener("DOMContentLoaded", () => {
-  const { FLAVOURS, TASTES, byId, card } = window.Earnest;
+  const { FLAVOURS, byId, inCategory, label, familyText, card } = window.Earnest;
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const base = document.body.dataset.base || "";
@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const renderFavs = () => {
     if (!favGrid) return;
     favGrid.innerHTML = favs.map((id) => card(byId(id), base, "h2")).join("");
-    $("#favourites .result-count").textContent = favs.length ? `${favs.length}가지 맛을 담았습니다` : "";
+    $("#favourites .result-count").textContent = favs.length ? `${favs.length}가지 상품을 담았습니다` : "";
     $("#fav-empty").hidden = favs.length > 0;
     $("#fav-clear").hidden = favs.length === 0;
   };
@@ -66,19 +66,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const q = $("#q"), sort = $("#sort"), chips = $$(".chip");
     const cards = new Map($$(".flavour-card", grid).map((el) => [el.dataset.id, el]));
     const norm = (s) => s.toLowerCase().replace(/\s+/g, "");
-    const text = new Map(FLAVOURS.map((x) => [x.id, norm([x.ko, x.en, x.desc, x.season, ...x.ingredients].join(" "))]));
+    const text = new Map(FLAVOURS.map((x) => [x.id, norm([x.ko, x.en, x.desc, label(x), familyText(x), x.ingredients].join(" "))]));
     let cat = "";
 
     const apply = () => {
       const words = q.value.trim().split(/\s+/).map(norm).filter(Boolean);
-      const hits = FLAVOURS.filter((x) => (!cat || x.cat === cat) && words.every((w) => text.get(x.id).includes(w)));
+      const hits = FLAVOURS.filter((x) => inCategory(x, cat) && words.every((w) => text.get(x.id).includes(w)));
       if (sort.value === "name") hits.sort((a, b) => a.ko.localeCompare(b.ko, "ko"));
-      else if (sort.value) hits.sort((a, b) => b.taste[sort.value] - a.taste[sort.value]);
+      else if (sort.value === "en") hits.sort((a, b) => a.en.localeCompare(b.en, "en"));
       const shown = new Set(hits.map((x) => x.id));
       cards.forEach((el, id) => { el.hidden = !shown.has(id); });
       hits.forEach((x) => grid.append(cards.get(x.id)));
       chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.cat === cat)));
-      $(".result-count").textContent = `${hits.length}가지 맛`;
+      $(".result-count").textContent = `${hits.length}가지 상품`;
       $("#no-result").hidden = hits.length > 0;
       setParams({ q: q.value.trim(), cat, sort: sort.value });
       refreshAos();
@@ -101,16 +101,17 @@ document.addEventListener("DOMContentLoaded", () => {
   /* 취향 테스트 */
   const quiz = $(".quiz");
   if (quiz) {
-    const names = ["first", "texture", "finish", "milk"];
-    const FIRST = [{ sweet: 5 }, { tart: 5 }, { rich: 5, sweet: 3 }];
+    const names = ["first", "texture", "kind", "milk"];
+    const FIRST = [["chocolate", "cookie"], ["fruit", "mint"], ["tea", "coffee", "spice", "caramel", "vanilla"]];
     const result = $(".quiz-result");
 
-    const recommend = ([first, texture, finish, milk]) => {
-      const targets = [FIRST[first], { crunch: [1, 3, 5][texture] }, { rich: [1, 3, 5][finish] }];
-      const distance = (x) => targets.reduce((sum, t) =>
-        sum + Object.keys(TASTES).reduce((s, k) => s + (k in t ? Math.abs(t[k] - x.taste[k]) : 0), 0), 0);
-      return FLAVOURS.filter((x) => milk === 0 || x.cat === "vegan")
-        .map((x) => [distance(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 3).map(([, x]) => x);
+    // 답과 맞는 조건에 점수를 주고 높은 순서로 3가지. 비건을 고르면 비건 상품만 추천합니다.
+    const recommend = ([first, texture, kind, milk]) => {
+      const score = (x) => 3 * x.families.filter((k) => FIRST[first].includes(k)).length / x.families.length
+        + (texture === 2 || (texture === 1) === Boolean(x.bits) ? 1 : 0)
+        + (kind === 2 || (kind === 1) === (x.kind === "sandwich") ? 1.5 : 0);
+      return FLAVOURS.filter((x) => milk === 0 || x.vegan)
+        .map((x) => [score(x), x]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(([, x]) => x);
     };
     const show = (answers) => {
       $("ul", result).innerHTML = recommend(answers).map((x) => card(x, base, "h4")).join("");

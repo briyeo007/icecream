@@ -1,9 +1,9 @@
 // 서브페이지 생성 스크립트 (의존성 없음): node scripts/build.js
-// - 서브페이지 HTML, 상품 일러스트, sitemap.xml 을 만들고
+// - 서브페이지 HTML, 404 그림, 파비콘, sitemap.xml 을 만들고
 // - index.html 은 공통 <header>/<footer> 만 교체합니다. 나머지 메인 마크업은 건드리지 않습니다.
 const fs = require("fs");
 const path = require("path");
-const { FLAVOURS, CATEGORIES, TASTES, related, card, byId } = require("../js/flavours.js");
+const earnest = require("../js/flavours.js");
 const art = require("./art.js");
 const pages = require("./pages.js");
 
@@ -114,13 +114,14 @@ ${body.trim()}
 </html>
 `;
 
-// 일러스트
-for (const x of FLAVOURS) write(`images/flavours/${x.id}.svg`, art.illustration(x));
+// 사이트 공용 그림
 write("images/melted.svg", art.melted());
 write("images/favicon.svg", art.favicon());
 
-// 페이지
-const ctx = { FLAVOURS, CATEGORIES, TASTES, related, card, byId, esc };
+// 페이지 (삭제된 상품의 상세페이지가 남지 않도록 폴더를 비우고 다시 생성)
+fs.rmSync(path.join(ROOT, "flavours"), { recursive: true, force: true });
+const { FLAVOURS } = earnest;
+const ctx = { ...earnest, esc };
 const all = [...pages.main(ctx), ...FLAVOURS.map((x, i) => pages.detail(ctx, x, i))];
 for (const p of all) write(p.file, layout(p));
 
@@ -136,4 +137,4 @@ write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 ${["", ...all.filter((p) => !p.noindex).map((p) => p.file)].map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n")}
 </urlset>
 `);
-console.log(`${all.length} pages, ${FLAVOURS.length} illustrations`);
+console.log(`${all.length} pages, ${FLAVOURS.length} products`);
