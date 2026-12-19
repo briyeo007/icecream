@@ -61,7 +61,7 @@ ${FLAVOURS.map((x) => card(x, "", "h2")).join("\n")}
           <p>찾으시는 맛이 아직 없습니다. 다른 재료로 검색해 보세요.</p>
           <button type="button" class="btn" id="reset">전체 보기</button>
         </div>
-        <p class="example-note">${stockNote(MENU)} 상품 사진은 사용 허가가 확인되지 않아 이름으로 대신했습니다. 이 사이트는 Earnest Ice Cream과 관계없는 비공식 포트폴리오입니다.</p>
+        <p class="example-note">${stockNote(MENU)} 상품 사진은 사용 허가를 받은 것만 공개하고 나머지는 이름으로 대신합니다. 이 사이트는 Earnest Ice Cream과 관계없는 비공식 포트폴리오입니다.</p>
       </div>
     </section>
 
@@ -378,7 +378,7 @@ exports.detail = ({ MENU, FLAVOURS, CATEGORIES, label, familyText, related, pict
       <div class="wrap">
         <nav class="crumbs" aria-label="현재 위치"><a href="${b}flavours.html">Our Flavours</a><span aria-hidden="true">/</span><a href="${b}flavours.html?cat=${cat}">${CATEGORIES[cat]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(x.ko)}</span></nav>
         <div class="detail-grid">
-          <div class="detail-art" data-aos="zoom-in">${picture(x, b, true)}${x.photo ? "" : `<p>상품 사진은 <a href="${x.source}" target="_blank" rel="noopener noreferrer" title="새창">공식 페이지</a>에서 확인해 주세요.</p>`}</div>
+          <div class="detail-art" data-aos="zoom-in">${picture(x, b, true)}<p>${x.photoUrl ? "상품 사진 출처: " : "상품 사진은 "}<a href="${x.source}" target="_blank" rel="noopener noreferrer" title="새창">공식 페이지</a>${x.photoUrl ? "" : "에서 확인해 주세요."}</p></div>
           <div class="detail-info">
             <p class="eyebrow">${label(x)}</p>
             <h1><span lang="en">${esc(x.en)}</span><small>${esc(x.ko)}</small></h1>

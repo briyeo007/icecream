@@ -19,10 +19,9 @@
   const COOKIE = "초콜릿 바닐라 크림 쿠키*[당류(슈거파우더*, 사탕수수당*, 사탕수수 시럽*), 강화 밀가루*, 카놀라유*, 코코아*, 베이킹소다, 대두 레시틴*, 바다소금, 향료*, 바닐라 추출물*]";
 
   // kind: 종류 / families: 원재료와 공식 설명에서 확인되는 맛 계열 / bits: 씹히는 재료
-  // photo: 사용 허가를 받은 사진만 images/flavours/ 에 넣고 파일명을 적습니다. 비어 있으면 상품명을 표시합니다.
   const f = (id, ko, en, families, bits, desc, story, ingredients, allergens, extra) => ({
     id, ko, en, families, bits, desc, story, ingredients, allergens,
-    kind: "icecream", vegan: false, photo: "",
+    kind: "icecream", vegan: false,
     source: `https://earnesticecream.com/flavours/${id}/`, ...extra,
   });
   const VEGAN = { vegan: true }, SAMMIE = { kind: "sandwich" };
@@ -127,6 +126,27 @@
       ["유제품", "달걀", "글루텐", "알코올(미량)", "옥수수"], SAMMIE),
   ];
 
+  // 공식 상세페이지의 상품 사진 (모두 740x740). 여기에 없는 상품은 공식 페이지에도 사진이 없습니다.
+  // node scripts/fetch-photos.js 로 images/flavours/<id>.jpg 에 저장합니다.
+  const UPLOADS = "https://earnesticecream.com/wp-content/uploads/";
+  const PHOTOS = {
+    "whiskey-hazelnut": "2015/02/EIC_whiskey_hazelnut_cream-740x740.jpg",
+    "salted-caramel": "2015/02/EIC_salted_caramel2-740x740.jpg",
+    "cookies-cream": "2015/04/EIC_cookies_and_cream-740x740.jpg",
+    "tahitian-vanilla": "2015/04/EIC_tahitian_vanilla-1-740x740.jpg",
+    "matcha-green-tea": "2015/04/EIC_matcha_green_tea-740x740.jpg",
+    "london-fog": "2015/04/EIC_london_fog-1-740x740.jpg",
+    "mint-chip": "2015/04/EIC_mint_chip-1-740x740.jpg",
+    "rum-egg-nog": "2015/02/EIC_rum_eggnog2-740x740.jpg",
+    "ferrero-rocher": "2023/11/20231128_EIC_NMouellic_50166-Edit-2-1-740x740.jpg",
+    "vegan-cookies-cream": "2015/09/EIC_vegan_cookie_cream-740x740.jpg",
+    "vegan-raspberry": "2015/07/20210604_EIC_NMouellic_5712-1-1-740x740.jpg",
+  };
+  // 사용 허가를 받은 상품 id만 적습니다. 나머지 사진은 로컬 미리보기에서만 보입니다.
+  const APPROVED_PHOTOS = [];
+  const LOCAL = typeof location !== "undefined" && ["localhost", "127.0.0.1"].includes(location.hostname);
+  for (const x of FLAVOURS) x.photoUrl = PHOTOS[x.id] ? UPLOADS + PHOTOS[x.id] : "";
+
   const byId = (id) => FLAVOURS.find((x) => x.id === id);
   const inCategory = (x, cat) => !cat || (cat === "vegan" ? x.vegan : x.kind === cat);
   const label = (x) => (x.vegan ? "비건 · " : "") + CATEGORIES[x.kind];
@@ -140,10 +160,11 @@
   }).sort((a, b) => b[0] - a[0]).slice(0, n).map(([, y]) => y);
 
   const esc = (s) => s.replace(/&/g, "&amp;");
-  // 허가받은 사진이 있으면 사진, 없으면 손글씨체 상품명
-  const picture = (x, base, alt) => (x.photo
-    ? `<img src="${base}images/flavours/${x.photo}" alt="${alt ? esc(x.ko) : ""}" loading="lazy">`
-    : `<span class="name-tile" lang="en" aria-hidden="true">${x.en}</span>`);
+  // 공개할 수 있는 사진(로컬에서는 내려받은 사진)을 표시하고, 없으면 손글씨체 상품명
+  const nameTile = (x) => `<span class="name-tile" lang="en" aria-hidden="true"${x.photoUrl ? ` data-photo="${x.id}"` : ""}>${x.en}</span>`;
+  const picture = (x, base, alt) => (x.photoUrl && (LOCAL || APPROVED_PHOTOS.includes(x.id))
+    ? `<img src="${base}images/flavours/${x.id}.jpg" alt="${alt ? esc(x.ko) + " 상품 사진" : ""}" width="740" height="740" data-photo="${x.id}">`
+    : nameTile(x));
 
   // 목록/추천/즐겨찾기에서 함께 쓰는 카드 (base: 루트까지의 상대 경로)
   const card = (x, base, level) => {
@@ -159,7 +180,7 @@
 </li>`;
   };
 
-  const api = { MENU, FLAVOURS, CATEGORIES, byId, inCategory, label, familyText, related, picture, card };
+  const api = { LOCAL, MENU, FLAVOURS, CATEGORIES, byId, inCategory, label, familyText, related, nameTile, picture, card };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Earnest = api;
 })(typeof window !== "undefined" ? window : globalThis);
