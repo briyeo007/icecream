@@ -142,10 +142,13 @@
     "vegan-cookies-cream": "2015/09/EIC_vegan_cookie_cream-740x740.jpg",
     "vegan-raspberry": "2015/07/20210604_EIC_NMouellic_5712-1-1-740x740.jpg",
   };
-  // 사용 허가를 받은 상품 id만 적습니다. 나머지 사진은 로컬 미리보기에서만 보입니다.
+  // 사용 허가를 받은 상품 id만 적습니다. 나머지 사진은 로컬 미리보기(node scripts/build.js --preview)에만 들어갑니다.
   const APPROVED_PHOTOS = [];
-  const LOCAL = typeof location !== "undefined" && ["localhost", "127.0.0.1"].includes(location.hostname);
-  for (const x of FLAVOURS) x.photoUrl = PHOTOS[x.id] ? UPLOADS + PHOTOS[x.id] : "";
+  const PREVIEW = false; // 미리보기 사본에서만 빌드가 true 로 바꿉니다.
+  for (const x of FLAVOURS) {
+    x.photoUrl = PHOTOS[x.id] ? UPLOADS + PHOTOS[x.id] : "";
+    x.photo = x.photoUrl && (PREVIEW || APPROVED_PHOTOS.includes(x.id)) ? `images/flavours/${x.id}.jpg` : "";
+  }
 
   const byId = (id) => FLAVOURS.find((x) => x.id === id);
   const inCategory = (x, cat) => !cat || (cat === "vegan" ? x.vegan : x.kind === cat);
@@ -160,11 +163,10 @@
   }).sort((a, b) => b[0] - a[0]).slice(0, n).map(([, y]) => y);
 
   const esc = (s) => s.replace(/&/g, "&amp;");
-  // 공개할 수 있는 사진(로컬에서는 내려받은 사진)을 표시하고, 없으면 손글씨체 상품명
-  const nameTile = (x) => `<span class="name-tile" lang="en" aria-hidden="true"${x.photoUrl ? ` data-photo="${x.id}"` : ""}>${x.en}</span>`;
-  const picture = (x, base, alt) => (x.photoUrl && (LOCAL || APPROVED_PHOTOS.includes(x.id))
-    ? `<img src="${base}images/flavours/${x.id}.jpg" alt="${alt ? esc(x.ko) + " 상품 사진" : ""}" width="740" height="740" data-photo="${x.id}">`
-    : nameTile(x));
+  // 메인과 같은 방식의 로컬 이미지 파일. 표시할 사진이 없으면 손글씨체 상품명
+  const picture = (x, base, detail) => (x.photo
+    ? `<img src="${base}${x.photo}" alt="${detail ? esc(x.ko) + " 상품 사진" : ""}" width="740" height="740"${detail ? "" : ' loading="lazy"'}>`
+    : `<span class="name-tile" lang="en" aria-hidden="true">${x.en}</span>`);
 
   // 목록/추천/즐겨찾기에서 함께 쓰는 카드 (base: 루트까지의 상대 경로)
   const card = (x, base, level) => {
@@ -180,7 +182,7 @@
 </li>`;
   };
 
-  const api = { LOCAL, MENU, FLAVOURS, CATEGORIES, byId, inCategory, label, familyText, related, nameTile, picture, card };
+  const api = { MENU, FLAVOURS, CATEGORIES, byId, inCategory, label, familyText, related, picture, card };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Earnest = api;
 })(typeof window !== "undefined" ? window : globalThis);
