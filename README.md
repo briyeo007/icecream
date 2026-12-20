@@ -57,7 +57,7 @@ VS Code Live Server로 저장소 루트를 엽니다. (http://localhost:5501)
 
 `images/flavours/`에 **상품 파일명**으로 사진을 넣으면 목록, 상세페이지, 추천, 즐겨찾기, 취향 테스트, Events에 자동으로 들어갑니다. 코드를 고칠 필요가 없습니다. 사진이 없는 상품은 상품명이 표시됩니다.
 
-이 폴더의 사진은 모두 공개됩니다. 직접 찍었거나 사용 허가를 받은 사진만 넣고, 출처와 권한을 `CREDITS.md`에 적어 주세요.
+이 폴더의 사진은 모두 공개됩니다. 출처와 권한을 `CREDITS.md`에 적어 주세요. 현재 사진 11장은 공식 사이트의 사진이며 사용 허가는 받지 않았습니다. 상세페이지의 "상품 사진 출처"는 공식 페이지로 연결되므로, 직접 찍은 사진으로 바꾸면 `scripts/pages.js`의 문구도 고쳐 주세요.
 
 1. 사진 이름을 아래 표의 파일명으로 바꿉니다. 예: `mint-chip.jpg`
 2. `images/flavours/`에 넣습니다.
@@ -94,7 +94,7 @@ GitHub 웹에서 `images/flavours/`에 바로 올려도 됩니다. Vercel이 배
 | 비건 그래스호퍼 파이 새미 | `vegan-grasshopper-pie-sammie` |
 | 펌프킨 치즈케이크 새미 | `pumpkin-cheesecake-sammies` |
 
-### 사용 허가 전 사진
+### 공개하지 않을 사진
 
 `images/flavours/_local/`의 사진은 Git과 배포에서 제외되고 내 컴퓨터의 미리보기에만 나옵니다. 공식 사진 11장은 `node scripts/fetch-photos.js`로 이 폴더에 내려받습니다.
 
@@ -102,7 +102,7 @@ GitHub 웹에서 `images/flavours/`에 바로 올려도 됩니다. Vercel이 배
 node scripts/build.js --preview
 ```
 
-`preview/`에 만들어진 사본을 http://localhost:5501/preview/flavours.html 에서 확인합니다. 허가를 받은 사진은 `_local`에서 `images/flavours/`로 옮기면 공개됩니다.
+`preview/`에 만들어진 사본을 http://localhost:5501/preview/flavours.html 에서 확인합니다. 공개할 사진은 `_local`에서 `images/flavours/`로 옮기면 공개됩니다.
 
 ## 예시 정보
 

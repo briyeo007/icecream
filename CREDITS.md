@@ -24,26 +24,28 @@ CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
 
 상품 정보 출처: [Fraser St 메뉴](https://earnesticecream.com/locations/fraser-st/) (2026년 12월 17일 갱신, 2026년 12월 19일 확인), [FAQ](https://earnesticecream.com/faqs/) (공용 주방 안내)
 
-공식 사이트에서 사진의 재사용을 허락하는 문구를 찾지 못했습니다. 그래서 아래 사진은 로컬 미리보기에서만 쓰고(2026-12-19 다운로드), 저장소와 공개 사이트에는 넣지 않습니다. 일부는 파일명에 촬영자로 보이는 이름(NMouellic)이 있어 회사와 촬영자 모두에게 확인이 필요할 수 있습니다.
+공식 사이트에서 사진의 재사용을 허락하는 문구를 찾지 못했습니다. 허가를 받지 않은 상태이지만, 프로젝트 소유자의 결정으로 2026-12-20부터 비상업 포트폴리오인 이 사이트에 공개합니다. 권리자가 요청하면 `images/flavours/`에서 해당 파일을 지웁니다. 일부는 파일명에 촬영자로 보이는 이름(NMouellic)이 있어 회사와 촬영자 모두에게 확인이 필요할 수 있습니다.
 
-사용 권한 상태 (2026-12-19): 공식 사진 11장 중 허가 확인 0장, 허가 미확인 11장. 따라서 운영 사이트에 공개한 공식 상품 사진은 없습니다.
+사용 권한 상태 (2026-12-20): 공식 사진 11장 중 허가 확인 0장, 허가 미확인 11장. 11장 모두 공개 중입니다.
+
+`cookies-cream.png`, `mint-chip.png`, `salted-caramel.jpg`는 배경을 지운 버전이고, `mint-chip.png`는 정사각형으로 자르고 크기를 줄였습니다. 나머지 8장은 공식 파일 그대로입니다.
 
 | 상품 | 정보 출처 | 공식 사진과 권한 상태 |
 | --- | --- | --- |
-| Whiskey Hazelnut | [상품 페이지](https://earnesticecream.com/flavours/whiskey-hazelnut/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_whiskey_hazelnut_cream-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| Salted Caramel | [상품 페이지](https://earnesticecream.com/flavours/salted-caramel/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_salted_caramel2-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| Cookies + Cream | [상품 페이지](https://earnesticecream.com/flavours/cookies-cream/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_cookies_and_cream-740x740.jpg) · 허가 미확인, 로컬 전용 |
+| Whiskey Hazelnut | [상품 페이지](https://earnesticecream.com/flavours/whiskey-hazelnut/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_whiskey_hazelnut_cream-740x740.jpg) · 허가 미확인, 공개 중 |
+| Salted Caramel | [상품 페이지](https://earnesticecream.com/flavours/salted-caramel/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_salted_caramel2-740x740.jpg) · 허가 미확인, 공개 중 |
+| Cookies + Cream | [상품 페이지](https://earnesticecream.com/flavours/cookies-cream/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_cookies_and_cream-740x740.jpg) · 허가 미확인, 공개 중 |
 | Strawberry | [상품 페이지](https://earnesticecream.com/flavours/strawberry-balsamic/) | 상품 사진 없음 (공용 배경 그림) |
-| Tahitian Vanilla | [상품 페이지](https://earnesticecream.com/flavours/tahitian-vanilla/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_tahitian_vanilla-1-740x740.jpg) · 허가 미확인, 로컬 전용 |
+| Tahitian Vanilla | [상품 페이지](https://earnesticecream.com/flavours/tahitian-vanilla/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_tahitian_vanilla-1-740x740.jpg) · 허가 미확인, 공개 중 |
 | Chocolate | [상품 페이지](https://earnesticecream.com/flavours/chocolate/) | 상품 사진 없음 (공용 배경 그림) |
-| Matcha Green Tea | [상품 페이지](https://earnesticecream.com/flavours/matcha-green-tea/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_matcha_green_tea-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| London Fog | [상품 페이지](https://earnesticecream.com/flavours/london-fog/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_london_fog-1-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| Mint Chip | [상품 페이지](https://earnesticecream.com/flavours/mint-chip/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_mint_chip-1-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| Rum + Egg Nog | [상품 페이지](https://earnesticecream.com/flavours/rum-egg-nog/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_rum_eggnog2-740x740.jpg) · 허가 미확인, 로컬 전용 |
+| Matcha Green Tea | [상품 페이지](https://earnesticecream.com/flavours/matcha-green-tea/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_matcha_green_tea-740x740.jpg) · 허가 미확인, 공개 중 |
+| London Fog | [상품 페이지](https://earnesticecream.com/flavours/london-fog/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_london_fog-1-740x740.jpg) · 허가 미확인, 공개 중 |
+| Mint Chip | [상품 페이지](https://earnesticecream.com/flavours/mint-chip/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/04/EIC_mint_chip-1-740x740.jpg) · 허가 미확인, 공개 중 |
+| Rum + Egg Nog | [상품 페이지](https://earnesticecream.com/flavours/rum-egg-nog/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/02/EIC_rum_eggnog2-740x740.jpg) · 허가 미확인, 공개 중 |
 | Gingerbread Cookie | [상품 페이지](https://earnesticecream.com/flavours/gingerbread/) | 상품 사진 없음 (공용 배경 그림) |
-| Ferrero Rocher | [상품 페이지](https://earnesticecream.com/flavours/ferrero-rocher/) | [사진](https://earnesticecream.com/wp-content/uploads/2023/11/20231128_EIC_NMouellic_50166-Edit-2-1-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| Vegan Cookies + Cream | [상품 페이지](https://earnesticecream.com/flavours/vegan-cookies-cream/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/09/EIC_vegan_cookie_cream-740x740.jpg) · 허가 미확인, 로컬 전용 |
-| Vegan Raspberry | [상품 페이지](https://earnesticecream.com/flavours/vegan-raspberry/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/07/20210604_EIC_NMouellic_5712-1-1-740x740.jpg) · 허가 미확인, 로컬 전용 |
+| Ferrero Rocher | [상품 페이지](https://earnesticecream.com/flavours/ferrero-rocher/) | [사진](https://earnesticecream.com/wp-content/uploads/2023/11/20231128_EIC_NMouellic_50166-Edit-2-1-740x740.jpg) · 허가 미확인, 공개 중 |
+| Vegan Cookies + Cream | [상품 페이지](https://earnesticecream.com/flavours/vegan-cookies-cream/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/09/EIC_vegan_cookie_cream-740x740.jpg) · 허가 미확인, 공개 중 |
+| Vegan Raspberry | [상품 페이지](https://earnesticecream.com/flavours/vegan-raspberry/) | [사진](https://earnesticecream.com/wp-content/uploads/2015/07/20210604_EIC_NMouellic_5712-1-1-740x740.jpg) · 허가 미확인, 공개 중 |
 | Vegan After Eight | [상품 페이지](https://earnesticecream.com/flavours/vegan-after-eight/) | 상품 사진 없음 (공용 배경 그림) |
 | Vegan Oat Nog Latte | [상품 페이지](https://earnesticecream.com/flavours/vegan-oat-nog-latte/) | 상품 사진 없음 (공용 배경 그림) |
 | Classic Sammie | [상품 페이지](https://earnesticecream.com/flavours/classic-sammie/) | 상품 사진 없음 (공용 배경 그림) |

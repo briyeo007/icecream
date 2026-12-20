@@ -61,7 +61,7 @@ ${FLAVOURS.map((x) => card(x, "", "h2")).join("\n")}
           <p>찾으시는 맛이 아직 없습니다. 다른 재료로 검색해 보세요.</p>
           <button type="button" class="btn" id="reset">전체 보기</button>
         </div>
-        <p class="example-note">${stockNote(MENU)} 상품 사진은 사용할 수 있는 것만 싣고 나머지는 이름으로 대신합니다. 이 사이트는 Earnest Ice Cream과 관계없는 비공식 포트폴리오입니다.</p>
+        <p class="example-note">${stockNote(MENU)} 상품 사진의 출처는 Earnest Ice Cream 공식 사이트이며, 사진이 없는 상품은 이름으로 대신합니다. 이 사이트는 Earnest Ice Cream과 관계없는 비공식 포트폴리오입니다.</p>
       </div>
     </section>
 
@@ -234,7 +234,7 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
         <dl class="ledger">
           <div data-aos="fade-up"><dt>무엇을 만들었나요</dt><dd>Earnest Ice Cream을 소재로 한 비상업 포트폴리오입니다. 한 페이지였던 사이트를 검색, 즐겨찾기, 취향 테스트가 있는 여러 페이지로 확장했습니다.</dd></div>
           <div data-aos="fade-up"><dt>어떻게 만들었나요</dt><dd>HTML, CSS, JavaScript만으로 만들었습니다. 프레임워크 없이 360px 휴대폰부터 넓은 데스크톱까지 하나의 코드로 대응합니다.</dd></div>
-          <div data-aos="fade-up"><dt>상품 정보는 어디서 왔나요</dt><dd>공식 Fraser St 메뉴와 상품별 페이지에서 이름, 원재료, 알레르기 정보를 확인하고 설명 문장은 직접 썼습니다. 사진은 사용할 수 있는 것만 싣습니다.</dd></div>
+          <div data-aos="fade-up"><dt>상품 정보는 어디서 왔나요</dt><dd>공식 Fraser St 메뉴와 상품별 페이지에서 이름, 원재료, 알레르기 정보를 확인하고 설명 문장은 직접 썼습니다. 상품 사진의 출처도 공식 사이트입니다.</dd></div>
           <div data-aos="fade-up"><dt>무엇이 진짜인가요</dt><dd>브랜드 이름과 상품 정보는 공식 자료를 따랐지만 이벤트, 매장, 활동 내용은 모두 예시입니다. 지금 판매하는 상품은 공식 웹사이트에서 확인해 주세요.</dd></div>
         </dl>
         <div class="center"><a href="contact.html" class="btn">제작자 소개</a></div>
@@ -367,7 +367,7 @@ ${QUIZ.map(([name, q, opts], i) => `          <fieldset>
   ];
 };
 
-exports.detail = ({ MENU, FLAVOURS, CATEGORIES, label, familyText, related, picture, card, esc, isLocalPhoto }, x, i) => {
+exports.detail = ({ MENU, FLAVOURS, CATEGORIES, label, familyText, related, picture, card, esc }, x, i) => {
   const b = "../", cat = x.vegan ? "vegan" : x.kind, n = FLAVOURS.length, prev = FLAVOURS[(i + n - 1) % n], next = FLAVOURS[(i + 1) % n];
   return {
     file: `flavours/${x.id}.html`, base: b, current: "flavours.html",
@@ -378,7 +378,7 @@ exports.detail = ({ MENU, FLAVOURS, CATEGORIES, label, familyText, related, pict
       <div class="wrap">
         <nav class="crumbs" aria-label="현재 위치"><a href="${b}flavours.html">Our Flavours</a><span aria-hidden="true">/</span><a href="${b}flavours.html?cat=${cat}">${CATEGORIES[cat]}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(x.ko)}</span></nav>
         <div class="detail-grid">
-          <div class="detail-art" data-aos="zoom-in">${picture(x, b, true)}${x.photo && !isLocalPhoto(x) ? "" : `<p>${x.photo ? "상품 사진 출처: " : "상품 사진은 "}<a href="${x.source}" target="_blank" rel="noopener noreferrer" title="새창">공식 페이지</a>${x.photo ? "" : "에서 확인해 주세요."}</p>`}</div>
+          <div class="detail-art" data-aos="zoom-in">${picture(x, b, true)}<p>${x.photo ? "상품 사진 출처: " : "상품 사진은 "}<a href="${x.source}" target="_blank" rel="noopener noreferrer" title="새창">공식 페이지</a>${x.photo ? "" : "에서 확인해 주세요."}</p></div>
           <div class="detail-info">
             <p class="eyebrow">${label(x)}</p>
             <h1><span lang="en">${esc(x.en)}</span><small>${esc(x.ko)}</small></h1>

@@ -141,7 +141,7 @@ write("images/favicon.svg", art.favicon());
 // 페이지 (삭제된 상품의 상세페이지가 남지 않도록 폴더를 비우고 다시 생성)
 fs.rmSync(path.join(OUT, "flavours"), { recursive: true, force: true });
 const { FLAVOURS } = earnest;
-const ctx = { ...earnest, esc, isLocalPhoto: (x) => Boolean(photos[x.id]?.local) };
+const ctx = { ...earnest, esc };
 const all = [...pages.main(ctx), ...FLAVOURS.map((x, i) => pages.detail(ctx, x, i))];
 for (const p of all) write(p.file, layout(p));
 
